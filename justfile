@@ -16,6 +16,9 @@ web-check:
 render-css:
     tailwindcss -i apis/render/css/style.css -o apis/render/static/style.css
 
+lxc:
+    nix build .#nixosConfigurations.refinery.config.system.build.tarball
+
 test:
     go test ./apis/... ./app/... ./config/... ./database/... ./jobs/... ./service/... ./tasks/... ./tools/... ./types/... ./utils/...
 

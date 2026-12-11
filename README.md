@@ -174,4 +174,5 @@ web/         SvelteKit frontend
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — system architecture
 - [docs/PLAN.md](docs/PLAN.md) — product model, schema, API and phases
 - [docs/REGISTRY_SETTINGS.md](docs/REGISTRY_SETTINGS.md) — registry credential model
+- [docs/PROXMOX_LXC.md](docs/PROXMOX_LXC.md) — Proxmox LXC deployment
 - [TODO.md](TODO.md) — current work and open decisions
