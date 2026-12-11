@@ -1,12 +1,14 @@
 <script lang="ts">
 	import {
 		Activity,
+		Box,
+		GitBranch,
 		Hammer,
 		ListChecks,
 		Plus,
 		Server,
 	} from "@lucide/svelte";
-	import { Button } from "$lib/components/ui";
+	import { Badge, Button } from "$lib/components/ui";
 	import HeroCard from "$lib/components/HeroCard.svelte";
 	import HeroIcon from "$lib/components/HeroIcon.svelte";
 	import SectionHeader from "$lib/components/SectionHeader.svelte";
@@ -107,32 +109,86 @@
 	</section>
 
 	<section>
-		<SectionHeader>
+		<SectionHeader count={data.projects.length}>
 			<Hammer />
 			Projects
+			{#snippet actions()}
+				<Button variant="outline" size="sm" href="/projects">
+					View all
+				</Button>
+			{/snippet}
 		</SectionHeader>
 
 		<Spacer />
 
-		<div
-			class="flex flex-col items-center gap-4 rounded-lg border border-dashed p-8 text-center sm:p-12"
-		>
+		{#if data.projects.length === 0}
 			<div
-				class="flex h-16 w-16 items-center justify-center rounded-full bg-accent"
+				class="flex flex-col items-center gap-4 rounded-lg border border-dashed p-8 text-center sm:p-12"
 			>
-				<Plus class="size-7 text-primary" />
+				<div
+					class="flex h-16 w-16 items-center justify-center rounded-full bg-accent"
+				>
+					<Plus class="size-7 text-primary" />
+				</div>
+				<div class="flex max-w-lg flex-col gap-2">
+					<h2 class="text-xl font-semibold">No projects yet</h2>
+					<p class="text-sm text-muted-foreground">
+						Projects connect a Forgejo repository to a Nix flake output and a
+						registry image.
+					</p>
+				</div>
+				<Button href="/projects">
+					<Plus />
+					Add project
+				</Button>
 			</div>
-			<div class="flex max-w-lg flex-col gap-2">
-				<h2 class="text-xl font-semibold">No projects yet</h2>
-				<p class="text-sm text-muted-foreground">
-					Projects connect a Forgejo repository to a Nix flake output and a
-					registry image.
-				</p>
+		{:else}
+			<div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+				{#each data.projects.slice(0, 6) as project (project.id)}
+					<a
+						href={`/projects/${project.id}`}
+						class="group flex flex-col gap-3 rounded-lg border bg-card p-5 transition-colors hover:border-primary/50"
+					>
+						<div class="flex items-start justify-between gap-3">
+							<div class="flex min-w-0 flex-col gap-1">
+								<div class="flex flex-wrap items-center gap-2">
+									<h3 class="truncate text-lg font-semibold">
+										{project.name}
+									</h3>
+									{#if project.enabled}
+										<Badge>Enabled</Badge>
+									{:else}
+										<Badge variant="outline">Paused</Badge>
+									{/if}
+								</div>
+								<p class="inline-flex items-center gap-1 truncate font-mono text-xs text-muted-foreground">
+									<GitBranch size={12} />
+									{project.repoOwner}/{project.repoName}
+								</p>
+							</div>
+						</div>
+
+						<div class="flex items-center gap-2 text-sm">
+							<Box size={15} class="shrink-0 text-muted-foreground" />
+							<span class="truncate font-mono text-xs">
+								{project.fullImage}
+							</span>
+						</div>
+
+						<div class="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+							{#if project.registryName}
+								<span>Registry: {project.registryName}</span>
+							{/if}
+							{#if project.latestVersion}
+								<span>&middot; latest: {project.latestVersion}</span>
+							{/if}
+							{#if project.lastSeenTag}
+								<span>&middot; last tag: {project.lastSeenTag}</span>
+							{/if}
+						</div>
+					</a>
+				{/each}
 			</div>
-			<Button href="/projects">
-				<Plus />
-				Add project
-			</Button>
-		</div>
+		{/if}
 	</section>
 </div>
