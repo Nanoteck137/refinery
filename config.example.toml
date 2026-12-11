@@ -26,9 +26,10 @@ tag_poll_interval = "15m"
 
 # Host-level build defaults. Projects can override registry settings.
 [build]
-# Empty uses the operating system temp directory. Builds get a unique
-# subdirectory and are removed when the build finishes.
-# work_dir = "/var/lib/refinery/builds"
+# Keep build workspaces on the data disk instead of the OS temp directory,
+# which is usually tmpfs on NixOS. Builds get a unique subdirectory that is
+# removed when the build finishes.
+work_dir = "/var/lib/refinery/builds"
 nix_target = ".#docker"
 max_concurrent = 1
 

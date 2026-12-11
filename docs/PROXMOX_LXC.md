@@ -49,6 +49,8 @@ systemctl restart refinery
 Set at least:
 
 - `data_dir = "/var/lib/refinery"`
+- `build.work_dir = "/var/lib/refinery/builds"` so build clones do not land in
+  tmpfs
 - real OIDC provider values
 - `forgejo.base_url`, `forgejo.username`, and `forgejo.token` for private
   repositories/polling
