@@ -148,6 +148,10 @@
               home = "/var/lib/refinery";
             };
 
+            # Allow passwordless root login on the Proxmox console.
+            # SSH still rejects empty passwords by default.
+            users.users.root.hashedPassword = "";
+
             systemd.services.refinery = {
               description = "Refinery build server";
               wantedBy = [ "multi-user.target" ];

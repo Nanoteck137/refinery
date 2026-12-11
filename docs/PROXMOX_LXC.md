@@ -70,6 +70,9 @@ The backend wrapper includes `nix`, `git`, and `skopeo` in its `PATH`.
 
 ## Notes
 
+- Root console login is intentionally passwordless (`users.users.root.hashedPassword = ""`).
+  SSH still rejects empty passwords by default. Prefer `pct enter <vmid>` for
+  routine admin access; set a real root password if the console is exposed.
 - The generated `jwt_secret` is only written into the runtime config file, not
   into the Nix store.
 - Config changes require a service restart.
