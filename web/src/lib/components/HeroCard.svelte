@@ -8,7 +8,7 @@
 		variant = "gradient",
 
 		// Extra classes on the outer wrapper (root element). Use this to scope
-		// the section colors, e.g. class="section-movies".
+		// the section colors, e.g. class="section-home".
 		class: wrapperClass = "",
 
 		// Extra classes on the inner card (layout, padding, responsive

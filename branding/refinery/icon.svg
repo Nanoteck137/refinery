@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="refinery">
+<title>refinery</title>
+<defs><clipPath id="shape"><circle cx="512" cy="512" r="512"/></clipPath><linearGradient id="bg" x1="0" y1="1" x2="1" y2="0"><stop offset="0.097" stop-color="#fde68a"/><stop offset="0.669" stop-color="#d97706"/><stop offset="0.944" stop-color="#78350f"/></linearGradient><filter id="shadow" x="-25%" y="-25%" width="150%" height="150%"><feDropShadow dx="0" dy="14" stdDeviation="9" flood-color="#000000" flood-opacity="0.45"/></filter></defs>
+<rect width="1024" height="1024" fill="url(#bg)" clip-path="url(#shape)"/>
+<g filter="url(#shadow)" clip-path="url(#shape)"><svg x="163.84" y="163.84" width="696.32" height="696.32" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" color="#fffbeb" fill="#fffbeb"><path d="m18 3-3 3V3H9C6.24 3 4 5.24 4 8h5v3h6V8l3 3h2V3h-2zM9 13v7c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-7H9z"/></svg></g>
+</svg>

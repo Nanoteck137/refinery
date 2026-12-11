@@ -3,7 +3,7 @@
 	import { getApiClient, handleApiError, setApiClientAuth } from "$lib";
 	import type { AuthQuickConnectInitiate } from "$lib/api/types";
 	import { Button } from "$lib/components/ui";
-	import { Hammer, LogIn, QrCode, RefreshCw } from "@lucide/svelte";
+	import { LogIn, QrCode, RefreshCw } from "@lucide/svelte";
 	import { toast } from "svelte-sonner";
 
 	const { data } = $props();
@@ -174,11 +174,11 @@
 	class="mx-auto mt-10 flex w-full max-w-md flex-col items-center gap-6 p-4"
 >
 	<div class="flex flex-col items-center gap-3">
-		<div
-			class="flex h-20 w-20 items-center justify-center rounded-2xl bg-linear-to-tr from-logo-1 via-logo-2 to-logo-3 shadow-lg"
-		>
-			<Hammer class="size-10 text-white" />
-		</div>
+		<img
+			src="/icon-512.png"
+			alt="Refinery"
+			class="h-20 w-20 rounded-full shadow-lg"
+		/>
 		<h1
 			class="bg-linear-to-tr from-logo-1 via-logo-2 to-logo-3 bg-clip-text text-4xl font-bold text-transparent"
 		>
