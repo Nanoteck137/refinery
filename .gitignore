@@ -5,10 +5,10 @@ node_modules/
 /mockdata/
 /build/
 
+.direnv
 .env*
 
 .DS_Store
 config.toml
 result
-
-*.toml
+/data/

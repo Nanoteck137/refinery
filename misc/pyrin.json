@@ -1,0 +1,1617 @@
+{
+  "version": 1,
+  "structures": [
+    {
+      "name": "ActivityData",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "created",
+          "type": "string",
+          "omitEmpty": false
+        }
+      ]
+    },
+    {
+      "name": "ApiToken",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "created",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "updated",
+          "type": "string",
+          "omitEmpty": false
+        }
+      ]
+    },
+    {
+      "name": "AuthClaimQuickConnectCodeBody",
+      "fields": [
+        {
+          "name": "code",
+          "type": "string",
+          "omitEmpty": false
+        }
+      ]
+    },
+    {
+      "name": "AuthFinishProvider",
+      "fields": [
+        {
+          "name": "token",
+          "type": "string",
+          "omitEmpty": false
+        }
+      ]
+    },
+    {
+      "name": "AuthFinishProviderBody",
+      "fields": [
+        {
+          "name": "requestId",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "challenge",
+          "type": "string",
+          "omitEmpty": false
+        }
+      ]
+    },
+    {
+      "name": "AuthFinishQuickConnect",
+      "fields": [
+        {
+          "name": "token",
+          "type": "string",
+          "omitEmpty": false
+        }
+      ]
+    },
+    {
+      "name": "AuthFinishQuickConnectBody",
+      "fields": [
+        {
+          "name": "code",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "challenge",
+          "type": "string",
+          "omitEmpty": false
+        }
+      ]
+    },
+    {
+      "name": "AuthGetProviderStatus",
+      "fields": [
+        {
+          "name": "status",
+          "type": "string",
+          "omitEmpty": false
+        }
+      ]
+    },
+    {
+      "name": "AuthGetProviderStatusBody",
+      "fields": [
+        {
+          "name": "requestId",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "challenge",
+          "type": "string",
+          "omitEmpty": false
+        }
+      ]
+    },
+    {
+      "name": "AuthGetQuickConnectStatus",
+      "fields": [
+        {
+          "name": "status",
+          "type": "string",
+          "omitEmpty": false
+        }
+      ]
+    },
+    {
+      "name": "AuthGetQuickConnectStatusBody",
+      "fields": [
+        {
+          "name": "code",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "challenge",
+          "type": "string",
+          "omitEmpty": false
+        }
+      ]
+    },
+    {
+      "name": "AuthInitiate",
+      "fields": [
+        {
+          "name": "requestId",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "authUrl",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "challenge",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "expiresAt",
+          "type": "string",
+          "omitEmpty": false
+        }
+      ]
+    },
+    {
+      "name": "AuthInitiateBody",
+      "fields": [
+        {
+          "name": "providerId",
+          "type": "string",
+          "omitEmpty": false
+        }
+      ]
+    },
+    {
+      "name": "AuthProvider",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "displayName",
+          "type": "string",
+          "omitEmpty": false
+        }
+      ]
+    },
+    {
+      "name": "AuthQuickConnectInitiate",
+      "fields": [
+        {
+          "name": "code",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "challenge",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "expiresAt",
+          "type": "string",
+          "omitEmpty": false
+        }
+      ]
+    },
+    {
+      "name": "BuildData",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "projectId",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "triggerType",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "refType",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "refName",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "commitSha",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "version",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "imageTag",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "imageRef",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "imageDigest",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "promotedLatest",
+          "type": "bool",
+          "omitEmpty": false
+        },
+        {
+          "name": "startedAt",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "finishedAt",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "created",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "updated",
+          "type": "string",
+          "omitEmpty": false
+        }
+      ]
+    },
+    {
+      "name": "CreateApiToken",
+      "fields": [
+        {
+          "name": "token",
+          "type": "string",
+          "omitEmpty": false
+        }
+      ]
+    },
+    {
+      "name": "CreateApiTokenBody",
+      "fields": [
+        {
+          "name": "name",
+          "type": "string",
+          "omitEmpty": false
+        }
+      ]
+    },
+    {
+      "name": "CreateBuildBody",
+      "fields": [
+        {
+          "name": "refType",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "refName",
+          "type": "string",
+          "omitEmpty": false
+        }
+      ]
+    },
+    {
+      "name": "CreateProjectBody",
+      "fields": [
+        {
+          "name": "name",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "slug",
+          "type": "string",
+          "omitEmpty": true
+        },
+        {
+          "name": "repoOwner",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "repoName",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "defaultBranch",
+          "type": "string",
+          "omitEmpty": true
+        },
+        {
+          "name": "nixTarget",
+          "type": "string",
+          "omitEmpty": true
+        },
+        {
+          "name": "image",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "registryId",
+          "type": "string",
+          "omitEmpty": true
+        },
+        {
+          "name": "tagPattern",
+          "type": "string",
+          "omitEmpty": true
+        },
+        {
+          "name": "buildTags",
+          "type": "*bool",
+          "omitEmpty": true
+        },
+        {
+          "name": "buildBranches",
+          "type": "*bool",
+          "omitEmpty": true
+        },
+        {
+          "name": "promoteLatest",
+          "type": "*bool",
+          "omitEmpty": true
+        },
+        {
+          "name": "enabled",
+          "type": "*bool",
+          "omitEmpty": true
+        }
+      ]
+    },
+    {
+      "name": "CreateRegistryBody",
+      "fields": [
+        {
+          "name": "name",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "basePath",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "username",
+          "type": "string",
+          "omitEmpty": true
+        },
+        {
+          "name": "password",
+          "type": "string",
+          "omitEmpty": true
+        }
+      ]
+    },
+    {
+      "name": "CreateSSEToken",
+      "fields": [
+        {
+          "name": "token",
+          "type": "string",
+          "omitEmpty": false
+        }
+      ]
+    },
+    {
+      "name": "ForgejoRefData",
+      "fields": [
+        {
+          "name": "name",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "commitSha",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "created",
+          "type": "string",
+          "omitEmpty": false
+        }
+      ]
+    },
+    {
+      "name": "ForgejoRepositoryData",
+      "fields": [
+        {
+          "name": "id",
+          "type": "int",
+          "omitEmpty": false
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "fullName",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "owner",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "defaultBranch",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "private",
+          "type": "bool",
+          "omitEmpty": false
+        },
+        {
+          "name": "archived",
+          "type": "bool",
+          "omitEmpty": false
+        },
+        {
+          "name": "fork",
+          "type": "bool",
+          "omitEmpty": false
+        },
+        {
+          "name": "empty",
+          "type": "bool",
+          "omitEmpty": false
+        },
+        {
+          "name": "htmlUrl",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "cloneUrl",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "sshUrl",
+          "type": "string",
+          "omitEmpty": false
+        }
+      ]
+    },
+    {
+      "name": "ForgejoWebhookResponse",
+      "fields": [
+        {
+          "name": "builds",
+          "type": "[]WebhookBuildResult",
+          "omitEmpty": false
+        }
+      ]
+    },
+    {
+      "name": "GetActivity",
+      "fields": [
+        {
+          "name": "activities",
+          "type": "[]ActivityData",
+          "omitEmpty": false
+        }
+      ]
+    },
+    {
+      "name": "GetApiTokens",
+      "fields": [
+        {
+          "name": "tokens",
+          "type": "[]ApiToken",
+          "omitEmpty": false
+        }
+      ]
+    },
+    {
+      "name": "GetAuthProviders",
+      "fields": [
+        {
+          "name": "providers",
+          "type": "[]AuthProvider",
+          "omitEmpty": false
+        }
+      ]
+    },
+    {
+      "name": "GetBuild",
+      "fields": [
+        {
+          "name": "build",
+          "type": "BuildData",
+          "omitEmpty": false
+        }
+      ]
+    },
+    {
+      "name": "GetBuilds",
+      "fields": [
+        {
+          "name": "builds",
+          "type": "[]BuildData",
+          "omitEmpty": false
+        }
+      ]
+    },
+    {
+      "name": "GetForgejoBranches",
+      "fields": [
+        {
+          "name": "branches",
+          "type": "[]ForgejoRefData",
+          "omitEmpty": false
+        }
+      ]
+    },
+    {
+      "name": "GetForgejoRepositories",
+      "fields": [
+        {
+          "name": "repositories",
+          "type": "[]ForgejoRepositoryData",
+          "omitEmpty": false
+        }
+      ]
+    },
+    {
+      "name": "GetForgejoTags",
+      "fields": [
+        {
+          "name": "tags",
+          "type": "[]ForgejoRefData",
+          "omitEmpty": false
+        }
+      ]
+    },
+    {
+      "name": "GetJobsResponse",
+      "fields": [
+        {
+          "name": "jobs",
+          "type": "[]JobItem",
+          "omitEmpty": false
+        }
+      ]
+    },
+    {
+      "name": "GetMe",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "email",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "displayName",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "role",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "picture",
+          "type": "string",
+          "omitEmpty": false
+        }
+      ]
+    },
+    {
+      "name": "GetNotificationsResponse",
+      "fields": [
+        {
+          "name": "page",
+          "type": "Page",
+          "omitEmpty": false
+        },
+        {
+          "name": "items",
+          "type": "[]NotificationData",
+          "omitEmpty": false
+        },
+        {
+          "name": "unreadCount",
+          "type": "int",
+          "omitEmpty": false
+        }
+      ]
+    },
+    {
+      "name": "GetProject",
+      "fields": [
+        {
+          "name": "project",
+          "type": "ProjectData",
+          "omitEmpty": false
+        }
+      ]
+    },
+    {
+      "name": "GetProjects",
+      "fields": [
+        {
+          "name": "projects",
+          "type": "[]ProjectData",
+          "omitEmpty": false
+        }
+      ]
+    },
+    {
+      "name": "GetRegistries",
+      "fields": [
+        {
+          "name": "registries",
+          "type": "[]RegistryData",
+          "omitEmpty": false
+        }
+      ]
+    },
+    {
+      "name": "GetRegistry",
+      "fields": [
+        {
+          "name": "registry",
+          "type": "RegistryData",
+          "omitEmpty": false
+        }
+      ]
+    },
+    {
+      "name": "GetSystemInfo",
+      "fields": [
+        {
+          "name": "version",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "commit",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "startedAt",
+          "type": "int",
+          "omitEmpty": false
+        }
+      ]
+    },
+    {
+      "name": "GetSystemStats",
+      "fields": [
+        {
+          "name": "users",
+          "type": "int",
+          "omitEmpty": false
+        },
+        {
+          "name": "projects",
+          "type": "int",
+          "omitEmpty": false
+        },
+        {
+          "name": "registries",
+          "type": "int",
+          "omitEmpty": false
+        },
+        {
+          "name": "builds",
+          "type": "int",
+          "omitEmpty": false
+        },
+        {
+          "name": "jobsPending",
+          "type": "int",
+          "omitEmpty": false
+        },
+        {
+          "name": "jobsRunning",
+          "type": "int",
+          "omitEmpty": false
+        },
+        {
+          "name": "jobsCompleted",
+          "type": "int",
+          "omitEmpty": false
+        },
+        {
+          "name": "jobsFailed",
+          "type": "int",
+          "omitEmpty": false
+        },
+        {
+          "name": "dataDir",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "databaseFile",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "databaseSize",
+          "type": "int",
+          "omitEmpty": false
+        }
+      ]
+    },
+    {
+      "name": "GetUser",
+      "fields": [
+        {
+          "name": "user",
+          "type": "UserData",
+          "omitEmpty": false
+        }
+      ]
+    },
+    {
+      "name": "JobItem",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "displayName",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "attempts",
+          "type": "int",
+          "omitEmpty": false
+        },
+        {
+          "name": "maxAttempts",
+          "type": "int",
+          "omitEmpty": false
+        },
+        {
+          "name": "created",
+          "type": "int",
+          "omitEmpty": false
+        },
+        {
+          "name": "updated",
+          "type": "int",
+          "omitEmpty": false
+        }
+      ]
+    },
+    {
+      "name": "NotificationData",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "data",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "read",
+          "type": "bool",
+          "omitEmpty": false
+        },
+        {
+          "name": "readAt",
+          "type": "*string",
+          "omitEmpty": false
+        },
+        {
+          "name": "created",
+          "type": "string",
+          "omitEmpty": false
+        }
+      ]
+    },
+    {
+      "name": "NotificationReadResponse",
+      "fields": [
+        {
+          "name": "unreadCount",
+          "type": "int",
+          "omitEmpty": false
+        }
+      ]
+    },
+    {
+      "name": "Page",
+      "fields": [
+        {
+          "name": "page",
+          "type": "int",
+          "omitEmpty": false
+        },
+        {
+          "name": "perPage",
+          "type": "int",
+          "omitEmpty": false
+        },
+        {
+          "name": "totalItems",
+          "type": "int",
+          "omitEmpty": false
+        },
+        {
+          "name": "totalPages",
+          "type": "int",
+          "omitEmpty": false
+        }
+      ]
+    },
+    {
+      "name": "ProjectData",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "slug",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "repoOwner",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "repoName",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "defaultBranch",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "nixTarget",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "image",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "registryId",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "tagPattern",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "buildTags",
+          "type": "bool",
+          "omitEmpty": false
+        },
+        {
+          "name": "buildBranches",
+          "type": "bool",
+          "omitEmpty": false
+        },
+        {
+          "name": "promoteLatest",
+          "type": "bool",
+          "omitEmpty": false
+        },
+        {
+          "name": "enabled",
+          "type": "bool",
+          "omitEmpty": false
+        },
+        {
+          "name": "lastSeenTag",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "lastPolledAt",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "latestVersion",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "created",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "updated",
+          "type": "string",
+          "omitEmpty": false
+        }
+      ]
+    },
+    {
+      "name": "RegistryData",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "basePath",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "username",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "hasPassword",
+          "type": "bool",
+          "omitEmpty": false
+        },
+        {
+          "name": "created",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "updated",
+          "type": "string",
+          "omitEmpty": false
+        }
+      ]
+    },
+    {
+      "name": "UpdateMeBody",
+      "fields": [
+        {
+          "name": "displayName",
+          "type": "*string",
+          "omitEmpty": true
+        },
+        {
+          "name": "pictureUrl",
+          "type": "*string",
+          "omitEmpty": true
+        }
+      ]
+    },
+    {
+      "name": "UpdateProjectBody",
+      "fields": [
+        {
+          "name": "slug",
+          "type": "*string",
+          "omitEmpty": true
+        },
+        {
+          "name": "name",
+          "type": "*string",
+          "omitEmpty": true
+        },
+        {
+          "name": "repoOwner",
+          "type": "*string",
+          "omitEmpty": true
+        },
+        {
+          "name": "repoName",
+          "type": "*string",
+          "omitEmpty": true
+        },
+        {
+          "name": "defaultBranch",
+          "type": "*string",
+          "omitEmpty": true
+        },
+        {
+          "name": "nixTarget",
+          "type": "*string",
+          "omitEmpty": true
+        },
+        {
+          "name": "image",
+          "type": "*string",
+          "omitEmpty": true
+        },
+        {
+          "name": "registryId",
+          "type": "*string",
+          "omitEmpty": true
+        },
+        {
+          "name": "tagPattern",
+          "type": "*string",
+          "omitEmpty": true
+        },
+        {
+          "name": "buildTags",
+          "type": "*bool",
+          "omitEmpty": true
+        },
+        {
+          "name": "buildBranches",
+          "type": "*bool",
+          "omitEmpty": true
+        },
+        {
+          "name": "promoteLatest",
+          "type": "*bool",
+          "omitEmpty": true
+        },
+        {
+          "name": "enabled",
+          "type": "*bool",
+          "omitEmpty": true
+        }
+      ]
+    },
+    {
+      "name": "UpdateRegistryBody",
+      "fields": [
+        {
+          "name": "name",
+          "type": "*string",
+          "omitEmpty": true
+        },
+        {
+          "name": "basePath",
+          "type": "*string",
+          "omitEmpty": true
+        },
+        {
+          "name": "username",
+          "type": "*string",
+          "omitEmpty": true
+        },
+        {
+          "name": "password",
+          "type": "*string",
+          "omitEmpty": true
+        },
+        {
+          "name": "clearPassword",
+          "type": "bool",
+          "omitEmpty": true
+        }
+      ]
+    },
+    {
+      "name": "UserData",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "email",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "displayName",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "role",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "picture",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "created",
+          "type": "string",
+          "omitEmpty": false
+        }
+      ]
+    },
+    {
+      "name": "WebhookBuildResult",
+      "fields": [
+        {
+          "name": "projectId",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "buildId",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "ignored",
+          "type": "bool",
+          "omitEmpty": false
+        },
+        {
+          "name": "reason",
+          "type": "string",
+          "omitEmpty": false
+        }
+      ]
+    }
+  ],
+  "endpoints": [
+    {
+      "type": "normal",
+      "name": "AuthCallback",
+      "method": "GET",
+      "path": "/api/v1/auth/providers/callback"
+    },
+    {
+      "type": "api",
+      "name": "AuthClaimQuickConnectCode",
+      "method": "POST",
+      "path": "/api/v1/auth/quick-connect/claim",
+      "body": "AuthClaimQuickConnectCodeBody"
+    },
+    {
+      "type": "api",
+      "name": "AuthFinishProvider",
+      "method": "POST",
+      "path": "/api/v1/auth/providers/finish",
+      "response": "AuthFinishProvider",
+      "body": "AuthFinishProviderBody"
+    },
+    {
+      "type": "api",
+      "name": "AuthFinishQuickConnect",
+      "method": "POST",
+      "path": "/api/v1/auth/quick-connect/finish",
+      "response": "AuthFinishQuickConnect",
+      "body": "AuthFinishQuickConnectBody"
+    },
+    {
+      "type": "api",
+      "name": "AuthGetProviderStatus",
+      "method": "POST",
+      "path": "/api/v1/auth/provider/status",
+      "response": "AuthGetProviderStatus",
+      "body": "AuthGetProviderStatusBody"
+    },
+    {
+      "type": "api",
+      "name": "AuthGetProviders",
+      "method": "GET",
+      "path": "/api/v1/auth/providers",
+      "response": "GetAuthProviders"
+    },
+    {
+      "type": "api",
+      "name": "AuthGetQuickConnectStatus",
+      "method": "POST",
+      "path": "/api/v1/auth/quick-connect/status",
+      "response": "AuthGetQuickConnectStatus",
+      "body": "AuthGetQuickConnectStatusBody"
+    },
+    {
+      "type": "api",
+      "name": "AuthProviderInitiate",
+      "method": "POST",
+      "path": "/api/v1/auth/providers/initiate",
+      "response": "AuthInitiate",
+      "body": "AuthInitiateBody"
+    },
+    {
+      "type": "api",
+      "name": "AuthQuickConnectInitiate",
+      "method": "POST",
+      "path": "/api/v1/auth/quick-connect/initiate",
+      "response": "AuthQuickConnectInitiate"
+    },
+    {
+      "type": "api",
+      "name": "CreateApiToken",
+      "method": "POST",
+      "path": "/api/v1/me/apitokens",
+      "response": "CreateApiToken",
+      "body": "CreateApiTokenBody"
+    },
+    {
+      "type": "api",
+      "name": "CreateBuild",
+      "method": "POST",
+      "path": "/api/v1/projects/:projectId/builds",
+      "response": "GetBuild",
+      "body": "CreateBuildBody"
+    },
+    {
+      "type": "api",
+      "name": "CreateProject",
+      "method": "POST",
+      "path": "/api/v1/projects",
+      "response": "GetProject",
+      "body": "CreateProjectBody"
+    },
+    {
+      "type": "api",
+      "name": "CreateRegistry",
+      "method": "POST",
+      "path": "/api/v1/registries",
+      "response": "GetRegistry",
+      "body": "CreateRegistryBody"
+    },
+    {
+      "type": "api",
+      "name": "CreateSseToken",
+      "method": "POST",
+      "path": "/api/v1/system/sse/token",
+      "response": "CreateSSEToken"
+    },
+    {
+      "type": "api",
+      "name": "DeleteApiToken",
+      "method": "DELETE",
+      "path": "/api/v1/me/apitokens/:tokenId"
+    },
+    {
+      "type": "api",
+      "name": "DeleteProject",
+      "method": "DELETE",
+      "path": "/api/v1/projects/:projectId"
+    },
+    {
+      "type": "api",
+      "name": "DeleteRegistry",
+      "method": "DELETE",
+      "path": "/api/v1/registries/:registryId"
+    },
+    {
+      "type": "api",
+      "name": "ForgejoWebhook",
+      "method": "POST",
+      "path": "/api/v1/webhooks/forgejo",
+      "response": "ForgejoWebhookResponse"
+    },
+    {
+      "type": "api",
+      "name": "GetActivity",
+      "method": "GET",
+      "path": "/api/v1/activity",
+      "response": "GetActivity"
+    },
+    {
+      "type": "api",
+      "name": "GetApiTokens",
+      "method": "GET",
+      "path": "/api/v1/me/apitokens",
+      "response": "GetApiTokens"
+    },
+    {
+      "type": "api",
+      "name": "GetBuild",
+      "method": "GET",
+      "path": "/api/v1/builds/:buildId",
+      "response": "GetBuild"
+    },
+    {
+      "type": "normal",
+      "name": "GetBuildLog",
+      "method": "GET",
+      "path": "/api/v1/builds/:buildId/log"
+    },
+    {
+      "type": "api",
+      "name": "GetBuilds",
+      "method": "GET",
+      "path": "/api/v1/builds",
+      "response": "GetBuilds"
+    },
+    {
+      "type": "api",
+      "name": "GetForgejoBranches",
+      "method": "GET",
+      "path": "/api/v1/forgejo/repositories/:owner/:repo/branches",
+      "response": "GetForgejoBranches"
+    },
+    {
+      "type": "api",
+      "name": "GetForgejoRepositories",
+      "method": "GET",
+      "path": "/api/v1/forgejo/repositories",
+      "response": "GetForgejoRepositories"
+    },
+    {
+      "type": "api",
+      "name": "GetForgejoTags",
+      "method": "GET",
+      "path": "/api/v1/forgejo/repositories/:owner/:repo/tags",
+      "response": "GetForgejoTags"
+    },
+    {
+      "type": "api",
+      "name": "GetJobs",
+      "method": "GET",
+      "path": "/api/v1/system/jobs",
+      "response": "GetJobsResponse"
+    },
+    {
+      "type": "api",
+      "name": "GetMe",
+      "method": "GET",
+      "path": "/api/v1/auth/me",
+      "response": "GetMe"
+    },
+    {
+      "type": "api",
+      "name": "GetNotifications",
+      "method": "GET",
+      "path": "/api/v1/notifications",
+      "response": "GetNotificationsResponse"
+    },
+    {
+      "type": "api",
+      "name": "GetProject",
+      "method": "GET",
+      "path": "/api/v1/projects/:projectId",
+      "response": "GetProject"
+    },
+    {
+      "type": "api",
+      "name": "GetProjectBuilds",
+      "method": "GET",
+      "path": "/api/v1/projects/:projectId/builds",
+      "response": "GetBuilds"
+    },
+    {
+      "type": "api",
+      "name": "GetProjects",
+      "method": "GET",
+      "path": "/api/v1/projects",
+      "response": "GetProjects"
+    },
+    {
+      "type": "api",
+      "name": "GetRegistries",
+      "method": "GET",
+      "path": "/api/v1/registries",
+      "response": "GetRegistries"
+    },
+    {
+      "type": "api",
+      "name": "GetRegistry",
+      "method": "GET",
+      "path": "/api/v1/registries/:registryId",
+      "response": "GetRegistry"
+    },
+    {
+      "type": "api",
+      "name": "GetSystemInfo",
+      "method": "GET",
+      "path": "/api/v1/system/info",
+      "response": "GetSystemInfo"
+    },
+    {
+      "type": "api",
+      "name": "GetSystemStats",
+      "method": "GET",
+      "path": "/api/v1/system/stats",
+      "response": "GetSystemStats"
+    },
+    {
+      "type": "api",
+      "name": "GetUser",
+      "method": "GET",
+      "path": "/api/v1/users/:userId",
+      "response": "GetUser"
+    },
+    {
+      "type": "api",
+      "name": "MarkAllNotificationsRead",
+      "method": "POST",
+      "path": "/api/v1/notifications/read-all",
+      "response": "NotificationReadResponse"
+    },
+    {
+      "type": "api",
+      "name": "MarkNotificationRead",
+      "method": "POST",
+      "path": "/api/v1/notifications/:notificationId/read",
+      "response": "NotificationReadResponse"
+    },
+    {
+      "type": "api",
+      "name": "RetryBuild",
+      "method": "POST",
+      "path": "/api/v1/builds/:buildId/retry",
+      "response": "GetBuild"
+    },
+    {
+      "type": "api",
+      "name": "RunTask",
+      "method": "POST",
+      "path": "/api/v1/system/task/:taskName"
+    },
+    {
+      "type": "normal",
+      "name": "SseHandler",
+      "method": "GET",
+      "path": "/api/v1/system/sse"
+    },
+    {
+      "type": "normal",
+      "name": "StreamBuildLog",
+      "method": "GET",
+      "path": "/api/v1/builds/:buildId/log/stream"
+    },
+    {
+      "type": "api",
+      "name": "UpdateMe",
+      "method": "PATCH",
+      "path": "/api/v1/me",
+      "body": "UpdateMeBody"
+    },
+    {
+      "type": "api",
+      "name": "UpdateProject",
+      "method": "PATCH",
+      "path": "/api/v1/projects/:projectId",
+      "response": "GetProject",
+      "body": "UpdateProjectBody"
+    },
+    {
+      "type": "api",
+      "name": "UpdateRegistry",
+      "method": "PATCH",
+      "path": "/api/v1/registries/:registryId",
+      "response": "GetRegistry",
+      "body": "UpdateRegistryBody"
+    }
+  ]
+}

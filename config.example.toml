@@ -1,0 +1,44 @@
+# Refinery configuration.
+# Copy this file to config.toml and fill in the required values.
+# Every key can also be set through REFINERY_<UPPER_CASE> environment
+# variables, using __ for nesting (for example REFINERY_BUILD__REGISTRY).
+
+# run_migrations = true
+listen_addr = ":3000"
+# Public URL of this server. Used for absolute links and future webhook URLs.
+# base_url = "http://refinery.local:3000"
+data_dir = "/var/lib/refinery"
+# Built frontend directory. Leave empty when running the Vite dev server.
+# web = "/path/to/web/build"
+jwt_secret = "" # Example: openssl rand -base64 32
+
+# Optional ntfy notifications.
+# ntfy_base_url = "https://ntfy.sh"
+# ntfy_topic = ""
+
+# Forgejo is the source host for repositories.
+[forgejo]
+base_url = "https://git.example.com"
+# token = "<FORGEJO_API_TOKEN>"
+# username = "<FORGEJO_USERNAME>"
+# webhook_secret = "<FORGEJO_WEBHOOK_SECRET>"
+# Fallback tag polling when webhooks are not delivered.
+tag_poll_interval = "15m"
+
+# Host-level build defaults. Projects can override registry settings.
+[build]
+# Empty uses the operating system temp directory. Builds get a unique
+# subdirectory and are removed when the build finishes.
+# work_dir = "/var/lib/refinery/builds"
+nix_target = ".#docker"
+max_concurrent = 1
+
+# OIDC providers. At least one provider is required for login.
+# The first user to sign in becomes the super user.
+[[oidc_providers]]
+id = "pocketid"
+name = "PocketID"
+client_id = "<OIDC_CLIENT_ID>"
+client_secret = "<OIDC_CLIENT_SECRET>"
+issuer_url = "https://pocketid.example.com"
+redirect_url = "http://localhost:3000/api/v1/auth/providers/callback"
