@@ -1,3 +1,5 @@
+-- NOTE(patrik): Final
+
 CREATE TABLE registries (
     id TEXT PRIMARY KEY,
     name TEXT NOT NULL UNIQUE CHECK(name<>''),

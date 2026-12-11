@@ -1,3 +1,5 @@
+-- NOTE(patrik): Final
+
 CREATE TABLE projects (
     id TEXT PRIMARY KEY,
     slug TEXT NOT NULL UNIQUE CHECK(slug<>''),

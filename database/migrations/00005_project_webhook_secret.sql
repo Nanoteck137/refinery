@@ -1,3 +1,5 @@
+-- NOTE(patrik): Final
+
 ALTER TABLE projects ADD COLUMN webhook_secret TEXT NOT NULL DEFAULT '';
 
 UPDATE projects

@@ -133,8 +133,8 @@ safe and includes all packages.
 ### Database and migrations
 
 SQLite migrations live in `database/migrations` and run automatically when the
-server starts. Create a new numbered migration instead of editing an applied
-one.
+server starts. All current migrations are marked final: never edit an applied
+migration. Add a new numbered migration instead.
 
 ## Proxmox LXC example
 

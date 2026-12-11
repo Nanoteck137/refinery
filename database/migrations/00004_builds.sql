@@ -1,3 +1,5 @@
+-- NOTE(patrik): Final
+
 -- Builds record each attempt to build and publish a project ref.
 CREATE TABLE builds (
     id TEXT PRIMARY KEY,

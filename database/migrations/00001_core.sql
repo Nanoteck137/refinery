@@ -1,3 +1,5 @@
+-- NOTE(patrik): Final
+
 -- Refinery core schema baseline.
 -- Do not change this migration after it has shipped. Add a new migration.
 CREATE TABLE users (

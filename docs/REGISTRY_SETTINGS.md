@@ -46,8 +46,8 @@ full image reference; they have no push credentials.
   `refinery-test-images`. The full target is
   `<registry.base_path>/<image>:<tag>`.
 - **Old project credential columns:** remove them from the baseline schema.
-  The project has not been released, so migrations are edited directly and the
-  development database is recreated.
+  At that time the project had not been released, so the baseline migrations
+  were edited directly and the development database was recreated.
 - **Config:** ignored. Remove registry credential fields from `config.toml`,
   `config.example.toml`, `BuildConfig`, and the build service fallback.
 - **Storage:** plaintext SQLite, no encryption.
@@ -59,7 +59,8 @@ full image reference; they have no push credentials.
 
 ## Schema
 
-Because migrations are not final, the baseline is edited directly:
+Because migrations were not final at that point, the baseline was edited
+directly. These migrations are now final; future schema changes use new files:
 
 ```text
 00001_core.sql        users, identities, tokens, jobs, activity, notifications
@@ -118,8 +119,8 @@ CREATE INDEX idx_projects_repo ON projects(repo_owner, repo_name);
 CREATE INDEX idx_projects_registry_id ON projects(registry_id);
 ```
 
-The development database (`work/data.db`) will be deleted and recreated after
-the migration changes. The test project/build history will be lost.
+The development database (`work/data.db`) was deleted and recreated after the
+migration changes. The test project/build history was lost.
 
 ## Repository
 
@@ -224,7 +225,7 @@ it. Deleting a registry that is in use shows an error.
 
 ## Migration of existing data
 
-The dev database will be recreated, so there is no automatic migration. Create
+The dev database was recreated, so there is no automatic migration. Create
 the first registry entry through the UI and assign it when adding projects.
 
 ## Security note
