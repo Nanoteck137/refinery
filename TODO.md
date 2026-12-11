@@ -20,6 +20,7 @@ working list.
 - [x] Project versions list with refresh and one-click tag builds
 - [x] Forgejo webhook with signature verification
 - [x] Per-project webhook secrets with copy and refresh controls
+- [x] Repository avatars and manual metadata refresh
 - [x] Tag polling task (semantic-version ordering for `MAJOR.MINOR.PATCH` tags)
 - [x] Wire build notifications: in-app notification-center entries and ntfy on
       success/failure

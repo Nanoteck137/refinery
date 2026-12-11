@@ -558,6 +558,11 @@
           "name": "sshUrl",
           "type": "string",
           "omitEmpty": false
+        },
+        {
+          "name": "avatarUrl",
+          "type": "*string",
+          "omitEmpty": false
         }
       ]
     },
@@ -1012,6 +1017,11 @@
         {
           "name": "image",
           "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "avatarUrl",
+          "type": "*string",
           "omitEmpty": false
         },
         {
@@ -1569,6 +1579,13 @@
       "method": "POST",
       "path": "/api/v1/notifications/:notificationId/read",
       "response": "NotificationReadResponse"
+    },
+    {
+      "type": "api",
+      "name": "RefreshProjectMetadata",
+      "method": "POST",
+      "path": "/api/v1/projects/:projectId/refresh-metadata",
+      "response": "GetProject"
     },
     {
       "type": "api",

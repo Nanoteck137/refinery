@@ -26,6 +26,8 @@ type Project struct {
 	NixTarget string `db:"nix_target"`
 	Image     string `db:"image"`
 
+	AvatarUrl string `db:"avatar_url"`
+
 	RegistryId sql.NullString `db:"registry_id"`
 
 	TagPattern    string `db:"tag_pattern"`
@@ -57,6 +59,7 @@ func ProjectQuery() *goqu.SelectDataset {
 
 			projectsTbl.Col("nix_target"),
 			projectsTbl.Col("image"),
+			projectsTbl.Col("avatar_url"),
 
 			projectsTbl.Col("registry_id"),
 
@@ -88,6 +91,8 @@ type CreateProjectParams struct {
 
 	NixTarget string
 	Image     string
+
+	AvatarUrl string
 
 	RegistryId sql.NullString
 
@@ -122,6 +127,7 @@ func (db DB) CreateProject(
 
 			"nix_target": params.NixTarget,
 			"image":      params.Image,
+			"avatar_url": params.AvatarUrl,
 
 			"registry_id": params.RegistryId,
 
@@ -161,6 +167,8 @@ type ProjectChanges struct {
 	NixTarget Change[string]
 	Image     Change[string]
 
+	AvatarUrl Change[string]
+
 	RegistryId Change[sql.NullString]
 
 	TagPattern    Change[string]
@@ -192,6 +200,8 @@ func (db DB) UpdateProject(
 
 	addToRecord(record, "nix_target", changes.NixTarget)
 	addToRecord(record, "image", changes.Image)
+
+	addToRecord(record, "avatar_url", changes.AvatarUrl)
 
 	addToRecord(record, "registry_id", changes.RegistryId)
 

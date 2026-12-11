@@ -2,6 +2,7 @@
 	import { getApiClient, handleApiError } from "$lib";
 	import type { ForgejoRepositoryData } from "$lib/api/types";
 	import { Badge, Button, Dialog, Input } from "$lib/components/ui";
+	import RepoAvatar from "$lib/components/RepoAvatar.svelte";
 	import Spinner from "$lib/components/Spinner.svelte";
 	import {
 		Archive,
@@ -134,48 +135,52 @@
 					{#each filtered as repo (repo.id)}
 						<button
 							type="button"
-							class="flex w-full flex-col gap-1 p-3 text-left transition-colors hover:bg-accent/50"
+							class="flex w-full items-start gap-3 p-3 text-left transition-colors hover:bg-accent/50"
 							onclick={() => selectRepo(repo)}
 						>
-							<div class="flex flex-wrap items-center gap-2">
-								<span class="text-sm font-medium">{repo.name}</span>
-								{#if repo.private}
-									<Badge variant="secondary">
-										<Lock size={11} />
-										Private
-									</Badge>
-								{/if}
-								{#if repo.fork}
-									<Badge variant="outline">
-										<GitFork size={11} />
-										Fork
-									</Badge>
-								{/if}
-								{#if repo.archived}
-									<Badge variant="outline">
-										<Archive size={11} />
-										Archived
-									</Badge>
-								{/if}
-								{#if repo.empty}
-									<Badge variant="outline">Empty</Badge>
-								{/if}
-							</div>
+							<RepoAvatar src={repo.avatarUrl} class="mt-0.5" />
 
-							<span class="font-mono text-xs text-muted-foreground">
-								{repo.fullName}
-							</span>
+							<div class="flex min-w-0 flex-1 flex-col gap-1">
+								<div class="flex flex-wrap items-center gap-2">
+									<span class="text-sm font-medium">{repo.name}</span>
+									{#if repo.private}
+										<Badge variant="secondary">
+											<Lock size={11} />
+											Private
+										</Badge>
+									{/if}
+									{#if repo.fork}
+										<Badge variant="outline">
+											<GitFork size={11} />
+											Fork
+										</Badge>
+									{/if}
+									{#if repo.archived}
+										<Badge variant="outline">
+											<Archive size={11} />
+											Archived
+										</Badge>
+									{/if}
+									{#if repo.empty}
+										<Badge variant="outline">Empty</Badge>
+									{/if}
+								</div>
 
-							{#if repo.description}
-								<span class="line-clamp-1 text-xs text-muted-foreground">
-									{repo.description}
+								<span class="font-mono text-xs text-muted-foreground">
+									{repo.fullName}
 								</span>
-							{/if}
 
-							<span class="mt-1 inline-flex items-center gap-1 text-xs text-muted-foreground">
-								<GitBranch size={12} />
-								{repo.defaultBranch || "main"}
-							</span>
+								{#if repo.description}
+									<span class="line-clamp-1 text-xs text-muted-foreground">
+										{repo.description}
+									</span>
+								{/if}
+
+								<span class="mt-1 inline-flex items-center gap-1 text-xs text-muted-foreground">
+									<GitBranch size={12} />
+									{repo.defaultBranch || "main"}
+								</span>
+							</div>
 						</button>
 					{/each}
 				</div>

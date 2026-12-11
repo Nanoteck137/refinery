@@ -1,6 +1,7 @@
 package apis
 
 import (
+	"context"
 	"errors"
 	"net/http"
 
@@ -23,6 +24,8 @@ type ProjectData struct {
 
 	NixTarget string `json:"nixTarget"`
 	Image     string `json:"image"`
+
+	AvatarUrl *string `json:"avatarUrl"`
 
 	RegistryId string `json:"registryId"`
 
@@ -48,6 +51,11 @@ func ConvertDBProject(project database.Project) ProjectData {
 		lastPolledAt = formatTime(project.LastPolledAt)
 	}
 
+	var avatarUrl *string
+	if project.AvatarUrl != "" {
+		avatarUrl = &project.AvatarUrl
+	}
+
 	return ProjectData{
 		Id:   project.Id,
 		Slug: project.Slug,
@@ -59,6 +67,7 @@ func ConvertDBProject(project database.Project) ProjectData {
 
 		NixTarget: project.NixTarget,
 		Image:     project.Image,
+		AvatarUrl: avatarUrl,
 
 		RegistryId: project.RegistryId.String,
 
@@ -204,6 +213,34 @@ func boolOr(value *bool, fallback bool) bool {
 	return *value
 }
 
+// projectRepoMetadata is the repository metadata Refinery stores on a project.
+// Add new fields here and apply them in the refresh handler.
+type projectRepoMetadata struct {
+	AvatarUrl string
+}
+
+func fetchProjectRepoMetadata(
+	app *app.App,
+	ctx context.Context,
+	owner, repo string,
+) (projectRepoMetadata, error) {
+	client := app.ForgejoClient()
+	if client == nil || !client.Enabled() {
+		return projectRepoMetadata{}, ForgejoUnavailable(
+			"Forgejo is not configured",
+		)
+	}
+
+	repository, err := client.GetRepository(ctx, owner, repo)
+	if err != nil {
+		return projectRepoMetadata{}, ForgejoError(err)
+	}
+
+	return projectRepoMetadata{
+		AvatarUrl: repository.AvatarURL,
+	}, nil
+}
+
 func InstallProjectHandlers(app *app.App, group pyrin.Group) {
 	group.Register(
 		pyrin.ApiHandler{
@@ -253,8 +290,15 @@ func InstallProjectHandlers(app *app.App, group pyrin.Group) {
 					return nil, err
 				}
 
+				ctx := c.Request().Context()
+
+				metadata, _ := fetchProjectRepoMetadata(
+					app, ctx, body.RepoOwner, body.RepoName,
+				)
+				avatarUrl := metadata.AvatarUrl
+
 				project, err := app.ProjectService().CreateProject(
-					c.Request().Context(),
+					ctx,
 					service.CreateProjectParams{
 						Slug: body.Slug,
 						Name: body.Name,
@@ -265,6 +309,7 @@ func InstallProjectHandlers(app *app.App, group pyrin.Group) {
 
 						NixTarget: body.NixTarget,
 						Image:     body.Image,
+						AvatarUrl: &avatarUrl,
 
 						RegistryId: &body.RegistryId,
 
@@ -332,10 +377,39 @@ func InstallProjectHandlers(app *app.App, group pyrin.Group) {
 					return nil, err
 				}
 
-				project, err := app.ProjectService().UpdateProject(
-					c.Request().Context(),
-					service.UpdateProjectParams{
+				ctx := c.Request().Context()
+
+				current, err := app.ProjectService().GetProject(
+					ctx,
+					service.GetProjectParams{
 						ProjectId: c.Param("projectId"),
+					},
+				)
+				if err != nil {
+					return nil, handleProjectServiceErrors(err)
+				}
+
+				owner := current.RepoOwner
+				if body.RepoOwner != nil {
+					owner = *body.RepoOwner
+				}
+
+				repoName := current.RepoName
+				if body.RepoName != nil {
+					repoName = *body.RepoName
+				}
+
+				var avatarUrl *string
+				if metadata, metadataErr := fetchProjectRepoMetadata(
+					app, ctx, owner, repoName,
+				); metadataErr == nil {
+					avatarUrl = &metadata.AvatarUrl
+				}
+
+				project, err := app.ProjectService().UpdateProject(
+					ctx,
+					service.UpdateProjectParams{
+						ProjectId: current.Id,
 
 						Slug: body.Slug,
 						Name: body.Name,
@@ -346,6 +420,7 @@ func InstallProjectHandlers(app *app.App, group pyrin.Group) {
 
 						NixTarget: body.NixTarget,
 						Image:     body.Image,
+						AvatarUrl: avatarUrl,
 
 						RegistryId: body.RegistryId,
 
@@ -365,6 +440,60 @@ func InstallProjectHandlers(app *app.App, group pyrin.Group) {
 					service.DataScopeProjects,
 					project.Id,
 					"updated",
+				)
+
+				return GetProject{Project: ConvertDBProject(project)}, nil
+			},
+		},
+
+		pyrin.ApiHandler{
+			Name:         "RefreshProjectMetadata",
+			Method:       http.MethodPost,
+			Path:         "/projects/:projectId/refresh-metadata",
+			ResponseType: GetProject{},
+			HandlerFunc: func(c pyrin.Context) (any, error) {
+				_, err := User(app, c, RequireAdmin)
+				if err != nil {
+					return nil, err
+				}
+
+				ctx := c.Request().Context()
+
+				project, err := app.ProjectService().GetProject(
+					ctx,
+					service.GetProjectParams{
+						ProjectId: c.Param("projectId"),
+					},
+				)
+				if err != nil {
+					return nil, handleProjectServiceErrors(err)
+				}
+
+				metadata, err := fetchProjectRepoMetadata(
+					app, ctx, project.RepoOwner, project.RepoName,
+				)
+				if err != nil {
+					return nil, err
+				}
+
+				avatarUrl := metadata.AvatarUrl
+
+				project, err = app.ProjectService().UpdateProject(
+					ctx,
+					service.UpdateProjectParams{
+						ProjectId: project.Id,
+						AvatarUrl: &avatarUrl,
+					},
+				)
+				if err != nil {
+					return nil, handleProjectServiceErrors(err)
+				}
+
+				service.EmitDataChanged(
+					app.Broker(),
+					service.DataScopeProjects,
+					project.Id,
+					"metadata",
 				)
 
 				return GetProject{Project: ConvertDBProject(project)}, nil

@@ -11,6 +11,7 @@
 	import { Badge, Button } from "$lib/components/ui";
 	import HeroCard from "$lib/components/HeroCard.svelte";
 	import HeroIcon from "$lib/components/HeroIcon.svelte";
+	import RepoAvatar from "$lib/components/RepoAvatar.svelte";
 	import SectionHeader from "$lib/components/SectionHeader.svelte";
 	import Spacer from "$lib/components/Spacer.svelte";
 
@@ -149,7 +150,8 @@
 						href={`/projects/${project.id}`}
 						class="group flex flex-col gap-3 rounded-lg border bg-card p-5 transition-colors hover:border-primary/50"
 					>
-						<div class="flex items-start justify-between gap-3">
+						<div class="flex items-start gap-3">
+							<RepoAvatar src={project.avatarUrl} size="sm" />
 							<div class="flex min-w-0 flex-col gap-1">
 								<div class="flex flex-wrap items-center gap-2">
 									<h3 class="truncate text-lg font-semibold">

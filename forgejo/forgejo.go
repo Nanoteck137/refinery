@@ -105,9 +105,10 @@ type Repository struct {
 	Fork     bool `json:"fork"`
 	Empty    bool `json:"empty"`
 
-	HtmlURL  string `json:"html_url"`
-	CloneURL string `json:"clone_url"`
-	SSHURL   string `json:"ssh_url"`
+	HtmlURL   string `json:"html_url"`
+	CloneURL  string `json:"clone_url"`
+	SSHURL    string `json:"ssh_url"`
+	AvatarURL string `json:"avatar_url"`
 
 	Owner Owner `json:"owner"`
 }

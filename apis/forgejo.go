@@ -25,6 +25,9 @@ type ForgejoRepositoryData struct {
 	HtmlUrl  string `json:"htmlUrl"`
 	CloneUrl string `json:"cloneUrl"`
 	SshUrl   string `json:"sshUrl"`
+
+	// AvatarUrl is null when the repository has no custom avatar.
+	AvatarUrl *string `json:"avatarUrl"`
 }
 
 type GetForgejoRepositories struct {
@@ -47,6 +50,11 @@ type GetForgejoBranches struct {
 }
 
 func ConvertForgejoRepository(repo forgejo.Repository) ForgejoRepositoryData {
+	var avatarUrl *string
+	if repo.AvatarURL != "" {
+		avatarUrl = &repo.AvatarURL
+	}
+
 	return ForgejoRepositoryData{
 		Id:            repo.Id,
 		Name:          repo.Name,
@@ -63,6 +71,8 @@ func ConvertForgejoRepository(repo forgejo.Repository) ForgejoRepositoryData {
 		HtmlUrl:  repo.HtmlURL,
 		CloneUrl: repo.CloneURL,
 		SshUrl:   repo.SSHURL,
+
+		AvatarUrl: avatarUrl,
 	}
 }
 

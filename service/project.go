@@ -82,6 +82,8 @@ type CreateProjectParams struct {
 	NixTarget string
 	Image     string
 
+	AvatarUrl *string
+
 	RegistryId *string
 
 	TagPattern    string
@@ -194,6 +196,11 @@ func (s *ProjectService) CreateProject(
 		return database.Project{}, projectErr.Wrap("generate webhook secret", err)
 	}
 
+	avatarUrl := ""
+	if params.AvatarUrl != nil {
+		avatarUrl = strings.TrimSpace(*params.AvatarUrl)
+	}
+
 	id, err := s.db.CreateProject(ctx, database.CreateProjectParams{
 		Slug: projectSlug,
 		Name: params.Name,
@@ -204,6 +211,7 @@ func (s *ProjectService) CreateProject(
 
 		NixTarget: params.NixTarget,
 		Image:     params.Image,
+		AvatarUrl: avatarUrl,
 
 		RegistryId:    registryId,
 		WebhookSecret: webhookSecret,
@@ -237,6 +245,8 @@ type UpdateProjectParams struct {
 
 	NixTarget *string
 	Image     *string
+
+	AvatarUrl *string
 
 	RegistryId *string
 
@@ -306,6 +316,14 @@ func (s *ProjectService) UpdateProject(
 	changes.DefaultBranch = changeFromPtr(params.DefaultBranch)
 	changes.NixTarget = changeFromPtr(params.NixTarget)
 	changes.Image = changeFromPtr(params.Image)
+
+	if params.AvatarUrl != nil {
+		avatarUrl := strings.TrimSpace(*params.AvatarUrl)
+		changes.AvatarUrl = database.Change[string]{
+			Value:   avatarUrl,
+			Changed: avatarUrl != project.AvatarUrl,
+		}
+	}
 
 	if params.RegistryId != nil {
 		registryId, err := s.resolveRegistryId(ctx, params.RegistryId)

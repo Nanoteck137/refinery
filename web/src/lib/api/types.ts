@@ -294,6 +294,8 @@ export const ForgejoRepositoryData = z.object({
   "cloneUrl": z.string(),
   // Name: ForgejoRepositoryData.sshUrl
   "sshUrl": z.string(),
+  // Name: ForgejoRepositoryData.avatarUrl
+  "avatarUrl": z.string().nullable(),
 });
 export type ForgejoRepositoryData = z.infer<typeof ForgejoRepositoryData>;
 
@@ -481,6 +483,8 @@ export const ProjectData = z.object({
   "nixTarget": z.string(),
   // Name: ProjectData.image
   "image": z.string(),
+  // Name: ProjectData.avatarUrl
+  "avatarUrl": z.string().nullable(),
   // Name: ProjectData.registryId
   "registryId": z.string(),
   // Name: ProjectData.tagPattern

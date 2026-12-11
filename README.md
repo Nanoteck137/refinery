@@ -259,6 +259,7 @@ web/         SvelteKit frontend
 - [x] Watchbook media domain removed
 - [x] Project model, CRUD API and UI
 - [x] Forgejo repository browser and project prefill
+- [x] Repository avatars and manual metadata refresh
 - [x] Build model, manual builds, retries and build history
 - [x] Host runner: clone, `nix build`, `skopeo copy`, build logs
 - [x] Available versions list with refresh and one-click tag builds

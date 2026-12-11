@@ -6,7 +6,7 @@
 	import BuildNowDialog from "$lib/components/BuildNowDialog.svelte";
 	import FormItem from "$lib/components/FormItem.svelte";
 	import HeroCard from "$lib/components/HeroCard.svelte";
-	import HeroIcon from "$lib/components/HeroIcon.svelte";
+	import RepoAvatar from "$lib/components/RepoAvatar.svelte";
 	import SectionHeader from "$lib/components/SectionHeader.svelte";
 	import Spacer from "$lib/components/Spacer.svelte";
 	import Spinner from "$lib/components/Spinner.svelte";
@@ -17,7 +17,6 @@
 		Box,
 		Copy,
 		GitBranch,
-		Hammer,
 		Play,
 		RefreshCw,
 		Save,
@@ -94,6 +93,22 @@
 	let saving = $state(false);
 	let deleting = $state(false);
 	let buildOpen = $state(false);
+	let refreshingMetadata = $state(false);
+
+	async function refreshMetadata() {
+		refreshingMetadata = true;
+
+		const res = await apiClient.refreshProjectMetadata(data.project.id);
+
+		refreshingMetadata = false;
+
+		if (!res.success) {
+			return handleApiError(res.error);
+		}
+
+		toast.success("Repository metadata refreshed");
+		await invalidateAll();
+	}
 
 	const selectedRegistry = $derived(
 		data.registries.find((registry) => registry.id === registryId) ?? null,
@@ -254,7 +269,7 @@
 	<HeroCard class="section-home">
 		<div class="flex flex-wrap items-start justify-between gap-4">
 			<div class="flex min-w-0 items-center gap-4">
-				<HeroIcon><Hammer /></HeroIcon>
+				<RepoAvatar src={data.project.avatarUrl} size="lg" />
 				<div class="flex min-w-0 flex-col gap-1">
 					<div class="flex flex-wrap items-center gap-2">
 						<h1 class="truncate text-2xl font-bold">{data.project.name}</h1>
@@ -489,6 +504,20 @@
 			<SectionHeader>
 				<GitBranch />
 				Repository
+				{#snippet actions()}
+					{#if isAdmin}
+						<Button
+							type="button"
+							size="sm"
+							variant="outline"
+							onclick={refreshMetadata}
+							disabled={refreshingMetadata}
+						>
+							<RefreshCw class={refreshingMetadata ? "animate-spin" : ""} />
+							Refresh metadata
+						</Button>
+					{/if}
+				{/snippet}
 			</SectionHeader>
 
 			<Spacer />
