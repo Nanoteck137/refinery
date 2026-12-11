@@ -7,11 +7,12 @@ published, and pushes the image to an OCI registry.
 > **Forge webhook note** (for `~/projects/forge`)
 >
 > Refinery accepts webhooks at
-> `POST http://<refinery-host>:3000/api/v1/webhooks/forgejo`. Set
-> `forgejo.webhook_secret` in Refinery's `config.toml`, then send:
+> `POST http://<refinery-host>:3000/api/v1/webhooks/forgejo`. Each project has
+> its own webhook secret: open the project page in Refinery, copy the **Webhook
+> URL** and **Secret**, and set that secret on the Forgejo webhook. Then send:
 >
 > - `Content-Type: application/json`
-> - `X-Forgejo-Signature: <hex HMAC-SHA256 of the raw request body using the secret>`
+> - `X-Forgejo-Signature: <hex HMAC-SHA256 of the raw request body using the project secret>`
 >   (a `sha256=` prefix is also accepted)
 > - body:
 >
@@ -39,7 +40,9 @@ published, and pushes the image to an OCI registry.
 > req.Header.Set("X-Forgejo-Signature", signature)
 > ```
 >
-> If the secret is empty, unsigned webhooks are accepted (development only).
+> If a project has no per-project secret, Refinery falls back to the optional
+> global `forgejo.webhook_secret` for development. If both are empty, unsigned
+> webhooks are accepted.
 
 The project now has authentication, users, API tokens, projects, the persisted
 job queue, Forgejo repo browsing, manual builds, build history/logs, webhook
@@ -261,6 +264,7 @@ web/         SvelteKit frontend
 - [x] Host runner: clone, `nix build`, `skopeo copy`, build logs
 - [x] Available versions list with refresh and one-click tag builds
 - [x] Forgejo webhook and tag polling triggers
+- [x] Per-project webhook secrets with refresh/copy UI
 - [x] Build success/failure notifications (in-app + ntfy)
 - [x] Live build log streaming over SSE
 - [x] Latest promotion guard (newest semver only, never downgrade)

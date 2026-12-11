@@ -161,6 +161,10 @@ export class ApiClient extends BaseApiClient {
     return this.request(`/api/v1/notifications/${notificationId}/read`, "POST", api.NotificationReadResponse, z.any().optional(), undefined, options)
   }
   
+  refreshProjectWebhookSecret(projectId: string, options?: ExtraOptions) {
+    return this.request(`/api/v1/projects/${projectId}/webhook-secret/refresh`, "POST", api.GetProject, z.any().optional(), undefined, options)
+  }
+  
   retryBuild(buildId: string, options?: ExtraOptions) {
     return this.request(`/api/v1/builds/${buildId}/retry`, "POST", api.GetBuild, z.any().optional(), undefined, options)
   }
@@ -345,6 +349,10 @@ export class ClientUrls {
   
   markNotificationRead(notificationId: string) {
     return createUrl(this.baseUrl, `/api/v1/notifications/${notificationId}/read`)
+  }
+  
+  refreshProjectWebhookSecret(projectId: string) {
+    return createUrl(this.baseUrl, `/api/v1/projects/${projectId}/webhook-secret/refresh`)
   }
   
   retryBuild(buildId: string) {

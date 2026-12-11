@@ -56,6 +56,9 @@ func TestProjectServiceCRUD(t *testing.T) {
 	if project.NixTarget != ".#docker" {
 		t.Fatalf("nix target = %q, want .#docker", project.NixTarget)
 	}
+	if project.WebhookSecret == "" {
+		t.Fatal("webhook secret was not generated")
+	}
 
 	_, err = svc.CreateProject(ctx, CreateProjectParams{
 		Name:      "Tunebook duplicate",
@@ -92,6 +95,14 @@ func TestProjectServiceCRUD(t *testing.T) {
 	}
 	if len(projects) != 1 {
 		t.Fatalf("project count = %d, want 1", len(projects))
+	}
+
+	refreshed, err := svc.RefreshWebhookSecret(ctx, project.Id)
+	if err != nil {
+		t.Fatalf("refresh webhook secret: %v", err)
+	}
+	if refreshed.WebhookSecret == "" || refreshed.WebhookSecret == project.WebhookSecret {
+		t.Fatal("webhook secret was not refreshed")
 	}
 
 	if err := svc.DeleteProject(ctx, project.Id); err != nil {

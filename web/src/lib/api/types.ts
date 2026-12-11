@@ -499,6 +499,8 @@ export const ProjectData = z.object({
   "lastPolledAt": z.string(),
   // Name: ProjectData.latestVersion
   "latestVersion": z.string(),
+  // Name: ProjectData.webhookSecret
+  "webhookSecret": z.string(),
   // Name: ProjectData.created
   "created": z.string(),
   // Name: ProjectData.updated

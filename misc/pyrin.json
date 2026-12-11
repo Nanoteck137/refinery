@@ -1060,6 +1060,11 @@
           "omitEmpty": false
         },
         {
+          "name": "webhookSecret",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
           "name": "created",
           "type": "string",
           "omitEmpty": false
@@ -1564,6 +1569,13 @@
       "method": "POST",
       "path": "/api/v1/notifications/:notificationId/read",
       "response": "NotificationReadResponse"
+    },
+    {
+      "type": "api",
+      "name": "RefreshProjectWebhookSecret",
+      "method": "POST",
+      "path": "/api/v1/projects/:projectId/webhook-secret/refresh",
+      "response": "GetProject"
     },
     {
       "type": "api",

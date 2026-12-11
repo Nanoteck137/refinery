@@ -2,7 +2,9 @@ package service
 
 import (
 	"context"
+	"crypto/rand"
 	"database/sql"
+	"encoding/hex"
 	"errors"
 	"log/slog"
 	"regexp"
@@ -131,6 +133,15 @@ func (s *ProjectService) resolveRegistryId(
 	return sql.NullString{String: id, Valid: true}, nil
 }
 
+func generateWebhookSecret() (string, error) {
+	buf := make([]byte, 32)
+	if _, err := rand.Read(buf); err != nil {
+		return "", err
+	}
+
+	return hex.EncodeToString(buf), nil
+}
+
 func (s *ProjectService) CreateProject(
 	ctx context.Context,
 	params CreateProjectParams,
@@ -178,6 +189,11 @@ func (s *ProjectService) CreateProject(
 		return database.Project{}, err
 	}
 
+	webhookSecret, err := generateWebhookSecret()
+	if err != nil {
+		return database.Project{}, projectErr.Wrap("generate webhook secret", err)
+	}
+
 	id, err := s.db.CreateProject(ctx, database.CreateProjectParams{
 		Slug: projectSlug,
 		Name: params.Name,
@@ -189,7 +205,8 @@ func (s *ProjectService) CreateProject(
 		NixTarget: params.NixTarget,
 		Image:     params.Image,
 
-		RegistryId: registryId,
+		RegistryId:    registryId,
+		WebhookSecret: webhookSecret,
 
 		TagPattern:    params.TagPattern,
 		BuildTags:     params.BuildTags,
@@ -328,6 +345,35 @@ func (s *ProjectService) UpdateProject(
 		}
 
 		return database.Project{}, projectErr.Wrap("update project", err)
+	}
+
+	return s.GetProject(ctx, GetProjectParams{ProjectId: project.Id})
+}
+
+func (s *ProjectService) RefreshWebhookSecret(
+	ctx context.Context,
+	projectId string,
+) (database.Project, error) {
+	project, err := s.GetProject(ctx, GetProjectParams{
+		ProjectId: projectId,
+	})
+	if err != nil {
+		return database.Project{}, err
+	}
+
+	secret, err := generateWebhookSecret()
+	if err != nil {
+		return database.Project{}, projectErr.Wrap("generate webhook secret", err)
+	}
+
+	err = s.db.UpdateProject(ctx, project.Id, database.ProjectChanges{
+		WebhookSecret: database.Change[string]{
+			Value:   secret,
+			Changed: true,
+		},
+	})
+	if err != nil {
+		return database.Project{}, projectErr.Wrap("refresh webhook secret", err)
 	}
 
 	return s.GetProject(ctx, GetProjectParams{ProjectId: project.Id})

@@ -128,18 +128,6 @@ func InstallWebhookHandlers(app *app.App, group pyrin.Group) {
 					return nil, err
 				}
 
-				secret := app.Config().Forgejo.WebhookSecret
-				if secret != "" {
-					signature := request.Header.Get("X-Forgejo-Signature")
-					if signature == "" {
-						signature = request.Header.Get("X-Gitea-Signature")
-					}
-
-					if !verifyForgejoSignature(secret, body, signature) {
-						return nil, InvalidAuth("invalid webhook signature")
-					}
-				}
-
 				var payload forgejoWebhookPayload
 				if err := json.Unmarshal(body, &payload); err != nil {
 					return nil, InvalidParam("webhook body")
@@ -178,9 +166,27 @@ func InstallWebhookHandlers(app *app.App, group pyrin.Group) {
 					Builds: make([]WebhookBuildResult, 0, len(projects)),
 				}
 
+				signature := request.Header.Get("X-Forgejo-Signature")
+				if signature == "" {
+					signature = request.Header.Get("X-Gitea-Signature")
+				}
+
 				for _, project := range projects {
 					result := WebhookBuildResult{
 						ProjectId: project.Id,
+					}
+
+					secret := project.WebhookSecret
+					if secret == "" {
+						secret = app.Config().Forgejo.WebhookSecret
+					}
+
+					if secret != "" &&
+						!verifyForgejoSignature(secret, body, signature) {
+						result.Ignored = true
+						result.Reason = "invalid webhook signature"
+						res.Builds = append(res.Builds, result)
+						continue
 					}
 
 					if !project.Enabled {

@@ -15,6 +15,7 @@
 		Activity,
 		ArrowLeft,
 		Box,
+		Copy,
 		GitBranch,
 		Hammer,
 		Play,
@@ -22,6 +23,7 @@
 		Save,
 		Tag,
 		Trash2,
+		Webhook,
 	} from "@lucide/svelte";
 	import { untrack } from "svelte";
 	import { toast } from "svelte-sonner";
@@ -47,6 +49,47 @@
 	let buildBranches = $state(initial.buildBranches);
 	let promoteLatest = $state(initial.promoteLatest);
 	let enabled = $state(initial.enabled);
+
+	let webhookSecret = $state(initial.webhookSecret);
+	let refreshingSecret = $state(false);
+
+	const webhookURL =
+		typeof window !== "undefined"
+			? `${window.location.origin}/api/v1/webhooks/forgejo`
+			: "/api/v1/webhooks/forgejo";
+
+	async function copyValue(value: string, label: string) {
+		try {
+			await navigator.clipboard.writeText(value);
+			toast.success(`${label} copied`);
+		} catch {
+			toast.error(`Could not copy ${label.toLowerCase()}`);
+		}
+	}
+
+	async function refreshWebhookSecret() {
+		if (
+			!confirm(
+				"Refresh the webhook secret? The old secret will stop working immediately.",
+			)
+		) {
+			return;
+		}
+
+		refreshingSecret = true;
+
+		const res = await apiClient.refreshProjectWebhookSecret(data.project.id);
+
+		refreshingSecret = false;
+
+		if (!res.success) {
+			return handleApiError(res.error);
+		}
+
+		webhookSecret = res.data.project.webhookSecret;
+		toast.success("Webhook secret refreshed");
+		await invalidateAll();
+	}
 
 	let saving = $state(false);
 	let deleting = $state(false);
@@ -638,6 +681,75 @@
 						are sent.
 					{/if}
 				</div>
+			</div>
+		</section>
+
+		<section>
+			<SectionHeader>
+				<Webhook />
+				Webhook
+			</SectionHeader>
+
+			<Spacer />
+
+			<div class="flex flex-col gap-4 rounded-lg border bg-card p-4">
+				<FormItem>
+					<Label for="webhook-url">Webhook URL</Label>
+					<div class="flex items-center gap-2">
+						<Input
+							id="webhook-url"
+							readonly
+							value={webhookURL}
+							class="font-mono text-xs"
+						/>
+						<Button
+							type="button"
+							variant="outline"
+							size="icon"
+							title="Copy webhook URL"
+							onclick={() => copyValue(webhookURL, "Webhook URL")}
+						>
+							<Copy size={16} />
+						</Button>
+					</div>
+				</FormItem>
+
+				<FormItem>
+					<Label for="webhook-secret">Secret</Label>
+					<div class="flex flex-wrap items-center gap-2">
+						<Input
+							id="webhook-secret"
+							readonly
+							value={webhookSecret || "—"}
+							class="min-w-0 flex-1 font-mono text-xs"
+						/>
+						<Button
+							type="button"
+							variant="outline"
+							size="icon"
+							title="Copy webhook secret"
+							disabled={!webhookSecret}
+							onclick={() => copyValue(webhookSecret, "Webhook secret")}
+						>
+							<Copy size={16} />
+						</Button>
+						{#if isAdmin}
+							<Button
+								type="button"
+								variant="outline"
+								onclick={refreshWebhookSecret}
+								disabled={refreshingSecret}
+							>
+								<RefreshCw class={refreshingSecret ? "animate-spin" : ""} />
+								Refresh secret
+							</Button>
+						{/if}
+					</div>
+					<p class="text-xs text-muted-foreground">
+						Use this as the secret on the Forgejo webhook for this repository.
+						Refreshing invalidates the old secret immediately.
+					</p>
+				</FormItem>
 			</div>
 		</section>
 

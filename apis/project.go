@@ -36,6 +36,7 @@ type ProjectData struct {
 	LastPolledAt string `json:"lastPolledAt"`
 
 	LatestVersion string `json:"latestVersion"`
+	WebhookSecret string `json:"webhookSecret"`
 
 	Created string `json:"created"`
 	Updated string `json:"updated"`
@@ -71,6 +72,7 @@ func ConvertDBProject(project database.Project) ProjectData {
 		LastPolledAt: lastPolledAt,
 
 		LatestVersion: project.LatestVersion,
+		WebhookSecret: project.WebhookSecret,
 
 		Created: formatTime(project.Created),
 		Updated: formatTime(project.Updated),
@@ -363,6 +365,36 @@ func InstallProjectHandlers(app *app.App, group pyrin.Group) {
 					service.DataScopeProjects,
 					project.Id,
 					"updated",
+				)
+
+				return GetProject{Project: ConvertDBProject(project)}, nil
+			},
+		},
+
+		pyrin.ApiHandler{
+			Name:         "RefreshProjectWebhookSecret",
+			Method:       http.MethodPost,
+			Path:         "/projects/:projectId/webhook-secret/refresh",
+			ResponseType: GetProject{},
+			HandlerFunc: func(c pyrin.Context) (any, error) {
+				_, err := User(app, c, RequireAdmin)
+				if err != nil {
+					return nil, err
+				}
+
+				project, err := app.ProjectService().RefreshWebhookSecret(
+					c.Request().Context(),
+					c.Param("projectId"),
+				)
+				if err != nil {
+					return nil, handleProjectServiceErrors(err)
+				}
+
+				service.EmitDataChanged(
+					app.Broker(),
+					service.DataScopeProjects,
+					project.Id,
+					"webhook-secret",
 				)
 
 				return GetProject{Project: ConvertDBProject(project)}, nil

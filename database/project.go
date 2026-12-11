@@ -38,6 +38,7 @@ type Project struct {
 	LastPolledAt int64  `db:"last_polled_at"`
 
 	LatestVersion string `db:"latest_version"`
+	WebhookSecret string `db:"webhook_secret"`
 
 	Created int64 `db:"created"`
 	Updated int64 `db:"updated"`
@@ -69,6 +70,7 @@ func ProjectQuery() *goqu.SelectDataset {
 			projectsTbl.Col("last_polled_at"),
 
 			projectsTbl.Col("latest_version"),
+			projectsTbl.Col("webhook_secret"),
 
 			projectsTbl.Col("created"),
 			projectsTbl.Col("updated"),
@@ -88,6 +90,8 @@ type CreateProjectParams struct {
 	Image     string
 
 	RegistryId sql.NullString
+
+	WebhookSecret string
 
 	TagPattern    string
 	BuildTags     bool
@@ -120,6 +124,8 @@ func (db DB) CreateProject(
 			"image":      params.Image,
 
 			"registry_id": params.RegistryId,
+
+			"webhook_secret": params.WebhookSecret,
 
 			"tag_pattern":    params.TagPattern,
 			"build_tags":     params.BuildTags,
@@ -167,6 +173,7 @@ type ProjectChanges struct {
 	LastPolledAt Change[int64]
 
 	LatestVersion Change[string]
+	WebhookSecret Change[string]
 }
 
 func (db DB) UpdateProject(
@@ -198,6 +205,7 @@ func (db DB) UpdateProject(
 	addToRecord(record, "last_polled_at", changes.LastPolledAt)
 
 	addToRecord(record, "latest_version", changes.LatestVersion)
+	addToRecord(record, "webhook_secret", changes.WebhookSecret)
 
 	if len(record) == 0 {
 		return nil

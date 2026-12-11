@@ -21,7 +21,7 @@ jwt_secret = "" # Example: openssl rand -base64 32
 base_url = "https://git.example.com"
 # token = "<FORGEJO_API_TOKEN>"
 # username = "<FORGEJO_USERNAME>"
-# webhook_secret = "<FORGEJO_WEBHOOK_SECRET>"
+# webhook_secret = "<FALLBACK_WEBHOOK_SECRET>" # projects normally use their own
 # Fallback tag polling when webhooks are not delivered.
 tag_poll_interval = "15m"
 
