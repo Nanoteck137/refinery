@@ -38,10 +38,6 @@ type ForgejoConfig struct {
 	// configured.
 	Username string `mapstructure:"username"`
 
-	// WebhookSecret is optional. When set, inbound webhooks must carry a
-	// matching X-Forgejo-Signature HMAC.
-	WebhookSecret string `mapstructure:"webhook_secret"`
-
 	// TagPollInterval is the fallback interval used when webhooks are not
 	// configured or are missed.
 	TagPollInterval string `mapstructure:"tag_poll_interval"`

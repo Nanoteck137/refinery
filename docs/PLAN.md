@@ -339,9 +339,9 @@ implemented yet.
 Status: implemented.
 
 - Forgejo webhook endpoint at `POST /api/v1/webhooks/forgejo`. Verification
-  uses the project's per-project `webhook_secret`; `forgejo.webhook_secret` is
-  an optional fallback. Each project page has copy and refresh controls for the
-  secret.
+  uses the project's per-project `webhook_secret`; unsigned or incorrectly
+  signed webhooks are ignored. Each project page has copy and refresh controls
+  for the secret.
 - Push events build matching projects based on `enabled`, `build_tags`,
   `build_branches`, `default_branch` and `tag_pattern`.
 - Tag polling runs at `forgejo.tag_poll_interval`, sorts

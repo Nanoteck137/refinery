@@ -176,13 +176,16 @@ func InstallWebhookHandlers(app *app.App, group pyrin.Group) {
 						ProjectId: project.Id,
 					}
 
-					secret := project.WebhookSecret
-					if secret == "" {
-						secret = app.Config().Forgejo.WebhookSecret
+					if project.WebhookSecret == "" {
+						result.Ignored = true
+						result.Reason = "project has no webhook secret"
+						res.Builds = append(res.Builds, result)
+						continue
 					}
 
-					if secret != "" &&
-						!verifyForgejoSignature(secret, body, signature) {
+					if !verifyForgejoSignature(
+						project.WebhookSecret, body, signature,
+					) {
 						result.Ignored = true
 						result.Reason = "invalid webhook signature"
 						res.Builds = append(res.Builds, result)

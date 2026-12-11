@@ -40,9 +40,8 @@ published, and pushes the image to an OCI registry.
 > req.Header.Set("X-Forgejo-Signature", signature)
 > ```
 >
-> If a project has no per-project secret, Refinery falls back to the optional
-> global `forgejo.webhook_secret` for development. If both are empty, unsigned
-> webhooks are accepted.
+> Every project has its own secret; unsigned or incorrectly signed webhooks
+> are ignored.
 
 The project now has authentication, users, API tokens, projects, the persisted
 job queue, Forgejo repo browsing, manual builds, build history/logs, webhook
