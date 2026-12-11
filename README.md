@@ -134,6 +134,105 @@ SQLite migrations live in `database/migrations` and run automatically when the
 server starts. Create a new numbered migration instead of editing an applied
 one.
 
+## Proxmox LXC example
+
+Refinery does not ship a NixOS configuration in its flake. The example below is
+meant to be copied into your own dotfiles/infrastructure flake.
+
+Add the flake input:
+
+```nix
+inputs.refinery.url = "github:nanoteck137/refinery";
+# or use a local checkout:
+# inputs.refinery.url = "path:../projects/refinery";
+```
+
+Then add the host:
+
+```nix
+nixosConfigurations.refinery = nixpkgs.lib.nixosSystem {
+  system = "x86_64-linux";
+  specialArgs = { inherit inputs; };
+
+  modules = [
+    "${nixpkgs}/nixos/modules/virtualisation/proxmox-lxc.nix"
+
+    ({ pkgs, inputs, ... }: {
+      proxmoxLXC.enable = true;
+      proxmoxLXC.manageNetwork = true;
+
+      networking.hostName = "refinery";
+      networking.firewall.allowedTCPPorts = [ 3000 ];
+      services.openssh.enable = true;
+
+      time.timeZone = "Europe/Stockholm";
+      system.stateVersion = "25.05";
+
+      nix.settings.experimental-features = [ "nix-command" "flakes" ];
+
+      # Nix builds run inside an unprivileged Proxmox LXC.
+      nix.settings.sandbox = false;
+      nix.settings.trusted-users = [ "refinery" ];
+
+      users.groups.refinery = { };
+      users.users.refinery = {
+        isSystemUser = true;
+        group = "refinery";
+        home = "/var/lib/refinery";
+      };
+
+      # Passwordless root login on the Proxmox console.
+      # SSH still rejects empty passwords by default.
+      users.users.root.hashedPassword = "";
+
+      systemd.services.refinery = {
+        description = "Refinery build server";
+        wantedBy = [ "multi-user.target" ];
+        after = [ "network-online.target" ];
+        wants = [ "network-online.target" ];
+
+        environment = {
+          REFINERY_WEB = "${inputs.refinery.packages.x86_64-linux.web}";
+          REFINERY_DATA_DIR = "/var/lib/refinery";
+        };
+
+        preStart = ''
+          if [ ! -f /var/lib/refinery/config.toml ]; then
+            ${pkgs.coreutils}/bin/cp ${inputs.refinery}/config.example.toml /var/lib/refinery/config.toml
+            ${pkgs.coreutils}/bin/chmod 600 /var/lib/refinery/config.toml
+          fi
+
+          if ${pkgs.gnugrep}/bin/grep -q '^jwt_secret = ""' /var/lib/refinery/config.toml; then
+            secret=$(${pkgs.coreutils}/bin/head -c 32 /dev/urandom | ${pkgs.coreutils}/bin/base64)
+            ${pkgs.gnused}/bin/sed -i "s|^jwt_secret = \"\"|jwt_secret = \"$secret\"|" /var/lib/refinery/config.toml
+          fi
+        '';
+
+        serviceConfig = {
+          ExecStart = "${inputs.refinery.packages.x86_64-linux.backend}/bin/refinery serve --config /var/lib/refinery/config.toml";
+          User = "refinery";
+          Group = "refinery";
+          StateDirectory = "refinery";
+          WorkingDirectory = "/var/lib/refinery";
+          Restart = "on-failure";
+          RestartSec = 5;
+        };
+      };
+    })
+  ];
+};
+```
+
+Build the tarball:
+
+```sh
+nix build .#nixosConfigurations.refinery.config.system.build.tarball
+```
+
+Upload the resulting `.tar.xz` to Proxmox storage and create the container. See
+[docs/PROXMOX_LXC.md](docs/PROXMOX_LXC.md) for the deployment commands, first
+boot configuration and update procedure.
+
 ## Project layout
 
 ```

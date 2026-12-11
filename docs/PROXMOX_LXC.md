@@ -1,13 +1,14 @@
 # Proxmox LXC deployment
 
-Refinery ships a NixOS Proxmox LXC configuration in `flake.nix` as
-`nixosConfigurations.refinery`.
+The [README](../README.md#proxmox-lxc-example) contains an example NixOS
+Proxmox LXC configuration to copy into your own dotfiles/infrastructure flake.
+This document covers deploying it.
 
 ## Build the tarball
 
+From the flake that defines the example `nixosConfigurations.refinery`:
+
 ```sh
-just lxc
-# or
 nix build .#nixosConfigurations.refinery.config.system.build.tarball
 ```
 
