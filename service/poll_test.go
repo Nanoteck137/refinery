@@ -137,6 +137,78 @@ func TestBuildServicePollProjectQueuesNewSemverTags(t *testing.T) {
 	}
 }
 
+func TestBuildServicePollProjectSkipsWebhookBuiltTag(t *testing.T) {
+	ctx := context.Background()
+	svc, db, projectService, _ := newPollTestService(t, pollTagsJSON)
+
+	project, err := projectService.CreateProject(ctx, CreateProjectParams{
+		Name:       "App",
+		RepoOwner:  "owner",
+		RepoName:   "app",
+		Image:      "registry.example.com/owner/app",
+		TagPattern: `^0\.`,
+		BuildTags:  true,
+		Enabled:    true,
+	})
+	if err != nil {
+		t.Fatalf("create project: %v", err)
+	}
+
+	err = db.UpdateProject(ctx, project.Id, database.ProjectChanges{
+		LastSeenTag: database.Change[string]{
+			Value:   "0.19.0",
+			Changed: true,
+		},
+	})
+	if err != nil {
+		t.Fatalf("seed last seen tag: %v", err)
+	}
+
+	webhookBuild, err := svc.CreateBuild(ctx, CreateBuildParams{
+		ProjectId:   project.Id,
+		TriggerType: database.BuildTriggerWebhook,
+		RefType:     database.BuildRefTag,
+		RefName:     "0.20.0",
+		CommitSha:   "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+	})
+	if err != nil {
+		t.Fatalf("webhook build: %v", err)
+	}
+
+	// Let the webhook build finish so the active-build guard no longer applies.
+	if err := db.CompleteBuild(
+		ctx, webhookBuild.Id, "image", "sha256:abc", false,
+	); err != nil {
+		t.Fatalf("complete webhook build: %v", err)
+	}
+
+	project, err = projectService.GetProject(ctx, GetProjectParams{
+		ProjectId: project.Id,
+	})
+	if err != nil {
+		t.Fatalf("reload project: %v", err)
+	}
+
+	if project.LastSeenTag != "0.20.0" {
+		t.Fatalf("last seen tag = %q, want 0.20.0", project.LastSeenTag)
+	}
+
+	if err := svc.PollProject(ctx, project); err != nil {
+		t.Fatalf("poll project: %v", err)
+	}
+
+	builds, err := svc.GetBuildsForProject(ctx, project.Id, 10)
+	if err != nil {
+		t.Fatalf("get builds: %v", err)
+	}
+	if len(builds) != 1 {
+		t.Fatalf("builds = %d, want 1 (webhook only)", len(builds))
+	}
+	if builds[0].TriggerType != database.BuildTriggerWebhook {
+		t.Fatalf("trigger = %q, want webhook", builds[0].TriggerType)
+	}
+}
+
 func TestBuildServicePollProjectBaselinesOnFirstPoll(t *testing.T) {
 	ctx := context.Background()
 	svc, _, projectService, _ := newPollTestService(t, pollTagsJSON)

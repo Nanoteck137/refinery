@@ -278,9 +278,49 @@ func (s *BuildService) CreateBuild(
 		return database.Build{}, buildErr.Wrap("queue build", err)
 	}
 
+	if refType == database.BuildRefTag {
+		s.markTagSeen(ctx, project, refName)
+	}
+
 	s.emitBuildUpdate(id, "queued")
 
 	return s.GetBuild(ctx, id)
+}
+
+// markTagSeen advances the project's poll baseline when a tag build is queued
+// from another source (webhook, manual or retry). Without this, the next tag
+// poll can see the same tag as new and queue a duplicate build after the first
+// one has finished.
+func (s *BuildService) markTagSeen(
+	ctx context.Context,
+	project database.Project,
+	tagName string,
+) {
+	version, ok := utils.ParseSemver(tagName)
+	if !ok {
+		return
+	}
+
+	if current, ok := utils.ParseSemver(project.LastSeenTag); ok {
+		if utils.CompareSemver(current, version) >= 0 {
+			return
+		}
+	}
+
+	err := s.db.UpdateProject(ctx, project.Id, database.ProjectChanges{
+		LastSeenTag: database.Change[string]{
+			Value:   tagName,
+			Changed: true,
+		},
+	})
+	if err != nil {
+		s.logger.Warn(
+			"update project last seen tag",
+			"project", project.Slug,
+			"tag", tagName,
+			"err", err,
+		)
+	}
 }
 
 func (s *BuildService) GetBuild(
