@@ -201,6 +201,10 @@ func (s *WebhookTargetService) GetProjectTargetIds(
 		return nil, webhookTargetErr.Wrap("get project webhook targets", err)
 	}
 
+	if ids == nil {
+		ids = []string{}
+	}
+
 	return ids, nil
 }
 
