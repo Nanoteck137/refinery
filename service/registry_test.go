@@ -211,6 +211,7 @@ func TestBuildResolvesRegistryImageAndCredentials(t *testing.T) {
 		nil,
 		nil,
 		nil,
+		nil,
 	)
 
 	if err := svc.RunBuild(ctx, buildId); err != nil {

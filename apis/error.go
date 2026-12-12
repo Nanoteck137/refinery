@@ -36,6 +36,10 @@ const (
 	ErrTypeBuildNotFound      = pyrin.ErrorType("BUILD_NOT_FOUND")
 	ErrTypeBuildInvalidRef    = pyrin.ErrorType("BUILD_INVALID_REF")
 	ErrTypeBuildAlreadyActive = pyrin.ErrorType("BUILD_ALREADY_ACTIVE")
+
+	ErrTypeWebhookTargetNotFound = pyrin.ErrorType("WEBHOOK_TARGET_NOT_FOUND")
+	ErrTypeWebhookTargetInUse    = pyrin.ErrorType("WEBHOOK_TARGET_IN_USE")
+	ErrTypeWebhookTargetInvalid  = pyrin.ErrorType("WEBHOOK_TARGET_INVALID")
 )
 
 func InvalidAuth(message string) *pyrin.Error {
@@ -223,6 +227,30 @@ func RegistryInvalid(message string) *pyrin.Error {
 	return &pyrin.Error{
 		Code:    http.StatusBadRequest,
 		Type:    ErrTypeRegistryInvalid,
+		Message: message,
+	}
+}
+
+func WebhookTargetNotFound() *pyrin.Error {
+	return &pyrin.Error{
+		Code:    http.StatusNotFound,
+		Type:    ErrTypeWebhookTargetNotFound,
+		Message: "Webhook target not found",
+	}
+}
+
+func WebhookTargetInUse() *pyrin.Error {
+	return &pyrin.Error{
+		Code:    http.StatusConflict,
+		Type:    ErrTypeWebhookTargetInUse,
+		Message: "Webhook target is in use by projects",
+	}
+}
+
+func WebhookTargetInvalid(message string) *pyrin.Error {
+	return &pyrin.Error{
+		Code:    http.StatusBadRequest,
+		Type:    ErrTypeWebhookTargetInvalid,
 		Message: message,
 	}
 }

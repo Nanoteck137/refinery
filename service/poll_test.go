@@ -59,6 +59,7 @@ func newPollTestService(
 		nil,
 		nil,
 		nil,
+		nil,
 	)
 
 	return svc, db, projectService, jobService

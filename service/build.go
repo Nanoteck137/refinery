@@ -47,6 +47,7 @@ type BuildService struct {
 
 	notifications      *NotificationService
 	notificationCenter *NotificationCenterService
+	webhooks           *WebhookDeliveryService
 
 	emitter broker.EventEmitter
 }
@@ -62,6 +63,7 @@ func NewBuildService(
 	emitter broker.EventEmitter,
 	notifications *NotificationService,
 	notificationCenter *NotificationCenterService,
+	webhooks *WebhookDeliveryService,
 ) *BuildService {
 	return &BuildService{
 		logger:             logger,
@@ -74,6 +76,7 @@ func NewBuildService(
 		emitter:            emitter,
 		notifications:      notifications,
 		notificationCenter: notificationCenter,
+		webhooks:           webhooks,
 	}
 }
 
@@ -778,6 +781,10 @@ func (s *BuildService) RunBuild(
 
 	if result.PromotedLatest {
 		s.updateProjectLatestVersion(ctx, project, item)
+	}
+
+	if s.webhooks != nil {
+		_ = s.webhooks.NotifyBuildSuccess(ctx, project, result.ImageRef)
 	}
 
 	s.notifyBuild(ctx, project, item, true, "", result)

@@ -13,6 +13,7 @@ func RegisterApiHandlers(app *app.App, g pyrin.Group) {
 	InstallAuthHandlers(app, g)
 	InstallUserHandlers(app, g)
 	InstallRegistryHandlers(app, g)
+	InstallWebhookTargetHandlers(app, g)
 	InstallProjectHandlers(app, g)
 	InstallForgejoHandlers(app, g)
 	InstallBuildHandlers(app, g)

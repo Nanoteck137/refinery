@@ -64,6 +64,10 @@ export class ApiClient extends BaseApiClient {
     return this.request("/api/v1/system/sse/token", "POST", api.CreateSSEToken, z.any().optional(), undefined, options)
   }
   
+  createWebhookTarget(body: api.CreateWebhookTargetBody, options?: ExtraOptions) {
+    return this.request("/api/v1/webhook-targets", "POST", api.GetWebhookTarget, z.any().optional(), body, options)
+  }
+  
   deleteApiToken(tokenId: string, options?: ExtraOptions) {
     return this.request(`/api/v1/me/apitokens/${tokenId}`, "DELETE", z.undefined().optional(), z.any().optional(), undefined, options)
   }
@@ -74,6 +78,10 @@ export class ApiClient extends BaseApiClient {
   
   deleteRegistry(registryId: string, options?: ExtraOptions) {
     return this.request(`/api/v1/registries/${registryId}`, "DELETE", z.undefined().optional(), z.any().optional(), undefined, options)
+  }
+  
+  deleteWebhookTarget(targetId: string, options?: ExtraOptions) {
+    return this.request(`/api/v1/webhook-targets/${targetId}`, "DELETE", z.undefined().optional(), z.any().optional(), undefined, options)
   }
   
   forgejoWebhook(options?: ExtraOptions) {
@@ -129,6 +137,10 @@ export class ApiClient extends BaseApiClient {
     return this.request(`/api/v1/projects/${projectId}/builds`, "GET", api.GetBuilds, z.any().optional(), undefined, options)
   }
   
+  getProjectWebhookTargets(projectId: string, options?: ExtraOptions) {
+    return this.request(`/api/v1/projects/${projectId}/webhook-targets`, "GET", api.GetProjectWebhookTargets, z.any().optional(), undefined, options)
+  }
+  
   getProjects(options?: ExtraOptions) {
     return this.request("/api/v1/projects", "GET", api.GetProjects, z.any().optional(), undefined, options)
   }
@@ -151,6 +163,14 @@ export class ApiClient extends BaseApiClient {
   
   getUser(userId: string, options?: ExtraOptions) {
     return this.request(`/api/v1/users/${userId}`, "GET", api.GetUser, z.any().optional(), undefined, options)
+  }
+  
+  getWebhookTarget(targetId: string, options?: ExtraOptions) {
+    return this.request(`/api/v1/webhook-targets/${targetId}`, "GET", api.GetWebhookTarget, z.any().optional(), undefined, options)
+  }
+  
+  getWebhookTargets(options?: ExtraOptions) {
+    return this.request("/api/v1/webhook-targets", "GET", api.GetWebhookTargets, z.any().optional(), undefined, options)
   }
   
   markAllNotificationsRead(options?: ExtraOptions) {
@@ -187,8 +207,16 @@ export class ApiClient extends BaseApiClient {
     return this.request(`/api/v1/projects/${projectId}`, "PATCH", api.GetProject, z.any().optional(), body, options)
   }
   
+  updateProjectWebhookTargets(projectId: string, body: api.UpdateProjectWebhookTargetsBody, options?: ExtraOptions) {
+    return this.request(`/api/v1/projects/${projectId}/webhook-targets`, "PUT", api.GetProjectWebhookTargets, z.any().optional(), body, options)
+  }
+  
   updateRegistry(registryId: string, body: api.UpdateRegistryBody, options?: ExtraOptions) {
     return this.request(`/api/v1/registries/${registryId}`, "PATCH", api.GetRegistry, z.any().optional(), body, options)
+  }
+  
+  updateWebhookTarget(targetId: string, body: api.UpdateWebhookTargetBody, options?: ExtraOptions) {
+    return this.request(`/api/v1/webhook-targets/${targetId}`, "PATCH", api.GetWebhookTarget, z.any().optional(), body, options)
   }
 }
 
@@ -255,6 +283,10 @@ export class ClientUrls {
     return createUrl(this.baseUrl, "/api/v1/system/sse/token")
   }
   
+  createWebhookTarget() {
+    return createUrl(this.baseUrl, "/api/v1/webhook-targets")
+  }
+  
   deleteApiToken(tokenId: string) {
     return createUrl(this.baseUrl, `/api/v1/me/apitokens/${tokenId}`)
   }
@@ -265,6 +297,10 @@ export class ClientUrls {
   
   deleteRegistry(registryId: string) {
     return createUrl(this.baseUrl, `/api/v1/registries/${registryId}`)
+  }
+  
+  deleteWebhookTarget(targetId: string) {
+    return createUrl(this.baseUrl, `/api/v1/webhook-targets/${targetId}`)
   }
   
   forgejoWebhook() {
@@ -323,6 +359,10 @@ export class ClientUrls {
     return createUrl(this.baseUrl, `/api/v1/projects/${projectId}/builds`)
   }
   
+  getProjectWebhookTargets(projectId: string) {
+    return createUrl(this.baseUrl, `/api/v1/projects/${projectId}/webhook-targets`)
+  }
+  
   getProjects() {
     return createUrl(this.baseUrl, "/api/v1/projects")
   }
@@ -345,6 +385,14 @@ export class ClientUrls {
   
   getUser(userId: string) {
     return createUrl(this.baseUrl, `/api/v1/users/${userId}`)
+  }
+  
+  getWebhookTarget(targetId: string) {
+    return createUrl(this.baseUrl, `/api/v1/webhook-targets/${targetId}`)
+  }
+  
+  getWebhookTargets() {
+    return createUrl(this.baseUrl, "/api/v1/webhook-targets")
   }
   
   markAllNotificationsRead() {
@@ -387,7 +435,15 @@ export class ClientUrls {
     return createUrl(this.baseUrl, `/api/v1/projects/${projectId}`)
   }
   
+  updateProjectWebhookTargets(projectId: string) {
+    return createUrl(this.baseUrl, `/api/v1/projects/${projectId}/webhook-targets`)
+  }
+  
   updateRegistry(registryId: string) {
     return createUrl(this.baseUrl, `/api/v1/registries/${registryId}`)
+  }
+  
+  updateWebhookTarget(targetId: string) {
+    return createUrl(this.baseUrl, `/api/v1/webhook-targets/${targetId}`)
   }
 }

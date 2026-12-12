@@ -253,6 +253,17 @@ export const CreateSSEToken = z.object({
 });
 export type CreateSSEToken = z.infer<typeof CreateSSEToken>;
 
+// Name: CreateWebhookTargetBody
+export const CreateWebhookTargetBody = z.object({
+  // Name: CreateWebhookTargetBody.name
+  "name": z.string(),
+  // Name: CreateWebhookTargetBody.url
+  "url": z.string(),
+  // Name: CreateWebhookTargetBody.secret
+  "secret": z.string(),
+});
+export type CreateWebhookTargetBody = z.infer<typeof CreateWebhookTargetBody>;
+
 // Name: ForgejoRefData
 export const ForgejoRefData = z.object({
   // Name: ForgejoRefData.name
@@ -519,6 +530,13 @@ export const GetProject = z.object({
 });
 export type GetProject = z.infer<typeof GetProject>;
 
+// Name: GetProjectWebhookTargets
+export const GetProjectWebhookTargets = z.object({
+  // Name: GetProjectWebhookTargets.targetIds
+  "targetIds": z.array(z.string()),
+});
+export type GetProjectWebhookTargets = z.infer<typeof GetProjectWebhookTargets>;
+
 // Name: GetProjects
 export const GetProjects = z.object({
   // Name: GetProjects.projects
@@ -621,6 +639,39 @@ export const GetUser = z.object({
 });
 export type GetUser = z.infer<typeof GetUser>;
 
+// Name: WebhookTargetData
+export const WebhookTargetData = z.object({
+  // Name: WebhookTargetData.id
+  "id": z.string(),
+  // Name: WebhookTargetData.name
+  "name": z.string(),
+  // Name: WebhookTargetData.url
+  "url": z.string(),
+  // Name: WebhookTargetData.hasSecret
+  "hasSecret": z.boolean(),
+  // Name: WebhookTargetData.enabled
+  "enabled": z.boolean(),
+  // Name: WebhookTargetData.created
+  "created": z.string(),
+  // Name: WebhookTargetData.updated
+  "updated": z.string(),
+});
+export type WebhookTargetData = z.infer<typeof WebhookTargetData>;
+
+// Name: GetWebhookTarget
+export const GetWebhookTarget = z.object({
+  // Name: GetWebhookTarget.target
+  "target": WebhookTargetData,
+});
+export type GetWebhookTarget = z.infer<typeof GetWebhookTarget>;
+
+// Name: GetWebhookTargets
+export const GetWebhookTargets = z.object({
+  // Name: GetWebhookTargets.targets
+  "targets": z.array(WebhookTargetData),
+});
+export type GetWebhookTargets = z.infer<typeof GetWebhookTargets>;
+
 // Name: NotificationReadResponse
 export const NotificationReadResponse = z.object({
   // Name: NotificationReadResponse.unreadCount
@@ -668,6 +719,13 @@ export const UpdateProjectBody = z.object({
 });
 export type UpdateProjectBody = z.infer<typeof UpdateProjectBody>;
 
+// Name: UpdateProjectWebhookTargetsBody
+export const UpdateProjectWebhookTargetsBody = z.object({
+  // Name: UpdateProjectWebhookTargetsBody.targetIds
+  "targetIds": z.array(z.string()),
+});
+export type UpdateProjectWebhookTargetsBody = z.infer<typeof UpdateProjectWebhookTargetsBody>;
+
 // Name: UpdateRegistryBody
 export const UpdateRegistryBody = z.object({
   // Name: UpdateRegistryBody.name
@@ -682,4 +740,17 @@ export const UpdateRegistryBody = z.object({
   "clearPassword": z.boolean().optional(),
 });
 export type UpdateRegistryBody = z.infer<typeof UpdateRegistryBody>;
+
+// Name: UpdateWebhookTargetBody
+export const UpdateWebhookTargetBody = z.object({
+  // Name: UpdateWebhookTargetBody.name
+  "name": z.string().nullable().optional(),
+  // Name: UpdateWebhookTargetBody.url
+  "url": z.string().nullable().optional(),
+  // Name: UpdateWebhookTargetBody.secret
+  "secret": z.string().nullable().optional(),
+  // Name: UpdateWebhookTargetBody.enabled
+  "enabled": z.boolean().nullable().optional(),
+});
+export type UpdateWebhookTargetBody = z.infer<typeof UpdateWebhookTargetBody>;
 

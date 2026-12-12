@@ -88,6 +88,7 @@ func TestBuildServiceRunBuildSendsNotifications(t *testing.T) {
 		nil,
 		notifications,
 		notificationCenter,
+		nil,
 	)
 
 	if err := svc.RunBuild(ctx, buildId); err != nil {

@@ -24,6 +24,8 @@ type App struct {
 	userService               *service.UserService
 	projectService            *service.ProjectService
 	registryService           *service.RegistryService
+	webhookTargetService      *service.WebhookTargetService
+	webhookDeliveryService    *service.WebhookDeliveryService
 	buildService              *service.BuildService
 	taskService               *service.TaskService
 	notificationService       *service.NotificationService
@@ -64,6 +66,14 @@ func (app *App) ProjectService() *service.ProjectService {
 
 func (app *App) RegistryService() *service.RegistryService {
 	return app.registryService
+}
+
+func (app *App) WebhookTargetService() *service.WebhookTargetService {
+	return app.webhookTargetService
+}
+
+func (app *App) WebhookDeliveryService() *service.WebhookDeliveryService {
+	return app.webhookDeliveryService
 }
 
 func (app *App) BuildService() *service.BuildService {
@@ -170,6 +180,16 @@ func (app *App) Bootstrap() error {
 		app.db,
 	)
 
+	app.webhookTargetService = service.NewWebhookTargetService(
+		newServiceLogger("webhook-target"),
+		app.db,
+	)
+
+	app.webhookDeliveryService = service.NewWebhookDeliveryService(
+		newServiceLogger("webhook-delivery"),
+		app.webhookTargetService,
+	)
+
 	app.forgejoClient = forgejo.New(
 		newServiceLogger("forgejo"),
 		app.config.Forgejo.BaseUrl,
@@ -188,6 +208,7 @@ func (app *App) Bootstrap() error {
 		app.broker,
 		app.notificationService,
 		app.notificationCenterService,
+		app.webhookDeliveryService,
 	)
 
 	app.broker.RegisterProducer(app.taskService)

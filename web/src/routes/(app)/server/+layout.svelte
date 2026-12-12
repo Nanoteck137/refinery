@@ -1,6 +1,12 @@
 <script lang="ts">
 	import { page } from "$app/state";
-	import { LayoutDashboard, ListChecks, Server, Database } from "@lucide/svelte";
+	import {
+		Database,
+		LayoutDashboard,
+		ListChecks,
+		Server,
+		Webhook,
+	} from "@lucide/svelte";
 	import { Button } from "$lib/components/ui";
 	import HeroIcon from "$lib/components/HeroIcon.svelte";
 	import HeroCard from "$lib/components/HeroCard.svelte";
@@ -27,6 +33,12 @@
 			href: "/server/registries",
 			icon: Database,
 			match: "/server/registries",
+		},
+		{
+			label: "Webhooks",
+			href: "/server/webhook-targets",
+			icon: Webhook,
+			match: "/server/webhook-targets",
 		},
 	];
 

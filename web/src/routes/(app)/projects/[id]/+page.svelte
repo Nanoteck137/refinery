@@ -2,7 +2,7 @@
 	import { goto, invalidateAll } from "$app/navigation";
 	import { getApiClient, handleApiError } from "$lib";
 	import type { ForgejoRefData, UpdateProjectBody } from "$lib/api/types";
-	import { Badge, Button, Input, Label } from "$lib/components/ui";
+	import { Badge, Button, Checkbox, Input, Label } from "$lib/components/ui";
 	import BuildNowDialog from "$lib/components/BuildNowDialog.svelte";
 	import FormItem from "$lib/components/FormItem.svelte";
 	import HeroCard from "$lib/components/HeroCard.svelte";
@@ -48,6 +48,11 @@
 	let buildBranches = $state(initial.buildBranches);
 	let promoteLatest = $state(initial.promoteLatest);
 	let enabled = $state(initial.enabled);
+
+	let webhookTargetIds = $state<string[]>(
+		untrack(() => data.webhookTargetIds),
+	);
+	let savingWebhookTargets = $state(false);
 
 	let webhookSecret = $state(initial.webhookSecret);
 	let refreshingSecret = $state(false);
@@ -236,6 +241,34 @@
 		await invalidateAll();
 	}
 
+	function toggleWebhookTarget(targetId: string, checked: boolean) {
+		if (checked) {
+			if (!webhookTargetIds.includes(targetId)) {
+				webhookTargetIds = [...webhookTargetIds, targetId];
+			}
+			return;
+		}
+
+		webhookTargetIds = webhookTargetIds.filter((id) => id !== targetId);
+	}
+
+	async function saveWebhookTargets() {
+		savingWebhookTargets = true;
+
+		const res = await apiClient.updateProjectWebhookTargets(data.project.id, {
+			targetIds: webhookTargetIds,
+		});
+
+		savingWebhookTargets = false;
+
+		if (!res.success) {
+			return handleApiError(res.error);
+		}
+
+		toast.success("Webhook targets saved");
+		await invalidateAll();
+	}
+
 	async function remove() {
 		if (
 			!confirm(
@@ -285,7 +318,9 @@
 				</div>
 			</div>
 
-			<div class="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+			<div
+				class="flex flex-wrap items-center gap-2 text-xs text-muted-foreground"
+			>
 				<span class="inline-flex items-center gap-1">
 					<GitBranch size={13} />
 					{data.project.repoOwner}/{data.project.repoName}
@@ -296,11 +331,7 @@
 				</span>
 
 				{#if isAdmin}
-					<Button
-						type="button"
-						size="sm"
-						onclick={() => (buildOpen = true)}
-					>
+					<Button type="button" size="sm" onclick={() => (buildOpen = true)}>
 						<Play />
 						Build now
 					</Button>
@@ -330,14 +361,18 @@
 		<Spacer />
 
 		{#if tagsError}
-			<div class="rounded-lg border border-destructive/40 bg-destructive/5 p-4">
+			<div
+				class="rounded-lg border border-destructive/40 bg-destructive/5 p-4"
+			>
 				<p class="text-sm font-medium text-destructive">
 					Could not load versions from Forgejo
 				</p>
 				<p class="mt-1 text-sm text-muted-foreground">{tagsError}</p>
 			</div>
 		{:else if tagsLoading && tags.length === 0}
-			<div class="flex items-center justify-center gap-2 rounded-lg border p-8 text-sm text-muted-foreground">
+			<div
+				class="flex items-center justify-center gap-2 rounded-lg border p-8 text-sm text-muted-foreground"
+			>
 				<Spinner class="h-4 w-4" />
 				Loading versions...
 			</div>
@@ -379,7 +414,9 @@
 										{/if}
 									</div>
 									{#if tag.message}
-										<p class="mt-0.5 line-clamp-1 text-xs text-muted-foreground">
+										<p
+											class="mt-0.5 line-clamp-1 text-xs text-muted-foreground"
+										>
 											{tag.message}
 										</p>
 									{/if}
@@ -387,10 +424,10 @@
 								<td class="hidden px-4 py-3 font-mono text-xs sm:table-cell">
 									{tag.commitSha.slice(0, 12)}
 								</td>
-								<td class="hidden px-4 py-3 text-xs text-muted-foreground md:table-cell">
-									{tag.created
-										? new Date(tag.created).toLocaleString()
-										: "—"}
+								<td
+									class="hidden px-4 py-3 text-xs text-muted-foreground md:table-cell"
+								>
+									{tag.created ? new Date(tag.created).toLocaleString() : "—"}
 								</td>
 								<td class="px-4 py-3 text-right">
 									{#if isAdmin}
@@ -522,7 +559,9 @@
 
 			<Spacer />
 
-			<div class="grid grid-cols-1 gap-4 rounded-lg border bg-card p-4 sm:grid-cols-2">
+			<div
+				class="grid grid-cols-1 gap-4 rounded-lg border bg-card p-4 sm:grid-cols-2"
+			>
 				<FormItem>
 					<Label for="name">Name</Label>
 					<Input id="name" bind:value={name} disabled={!isAdmin} />
@@ -581,11 +620,7 @@
 				<div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
 					<FormItem>
 						<Label for="nixTarget">Nix target</Label>
-						<Input
-							id="nixTarget"
-							bind:value={nixTarget}
-							disabled={!isAdmin}
-						/>
+						<Input id="nixTarget" bind:value={nixTarget} disabled={!isAdmin} />
 					</FormItem>
 
 					<FormItem>
@@ -710,6 +745,66 @@
 						are sent.
 					{/if}
 				</div>
+			</div>
+		</section>
+
+		<section>
+			<SectionHeader count={webhookTargetIds.length}>
+				<Webhook />
+				Update webhooks
+				{#snippet actions()}
+					{#if isAdmin}
+						<Button
+							size="sm"
+							variant="outline"
+							type="button"
+							disabled={savingWebhookTargets}
+							onclick={saveWebhookTargets}
+						>
+							<Save />
+							Save
+						</Button>
+					{/if}
+				{/snippet}
+			</SectionHeader>
+
+			<Spacer />
+
+			<div class="flex flex-col gap-3 rounded-lg border bg-card p-4">
+				{#if data.webhookTargets.length === 0}
+					<p class="text-xs text-muted-foreground">
+						No webhook targets configured. Add one under
+						<a
+							href="/server/webhook-targets"
+							class="underline underline-offset-2"
+						>
+							Server → Webhooks
+						</a>.
+					</p>
+				{:else}
+					{#each data.webhookTargets as target (target.id)}
+						<div class="flex items-start gap-3 rounded-md border p-3">
+							<Checkbox
+								checked={webhookTargetIds.includes(target.id)}
+								onCheckedChange={(checked) =>
+									toggleWebhookTarget(target.id, checked === true)}
+								disabled={!isAdmin}
+							/>
+
+							<div class="flex min-w-0 flex-col gap-1">
+								<div class="flex flex-wrap items-center gap-2">
+									<span class="text-sm font-medium">{target.name}</span>
+									{#if !target.enabled}
+										<Badge variant="outline">Disabled</Badge>
+									{/if}
+								</div>
+								<span class="truncate font-mono text-xs text-muted-foreground">
+									{target.url}
+								</span>
+							</div>
+						</div>
+					{/each}
+				{/if}
 			</div>
 		</section>
 

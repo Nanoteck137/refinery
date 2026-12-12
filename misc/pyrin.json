@@ -467,6 +467,26 @@
       ]
     },
     {
+      "name": "CreateWebhookTargetBody",
+      "fields": [
+        {
+          "name": "name",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "url",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "secret",
+          "type": "string",
+          "omitEmpty": false
+        }
+      ]
+    },
+    {
       "name": "ForgejoRefData",
       "fields": [
         {
@@ -727,6 +747,16 @@
       ]
     },
     {
+      "name": "GetProjectWebhookTargets",
+      "fields": [
+        {
+          "name": "targetIds",
+          "type": "[]string",
+          "omitEmpty": false
+        }
+      ]
+    },
+    {
       "name": "GetProjects",
       "fields": [
         {
@@ -842,6 +872,26 @@
         {
           "name": "user",
           "type": "UserData",
+          "omitEmpty": false
+        }
+      ]
+    },
+    {
+      "name": "GetWebhookTarget",
+      "fields": [
+        {
+          "name": "target",
+          "type": "WebhookTargetData",
+          "omitEmpty": false
+        }
+      ]
+    },
+    {
+      "name": "GetWebhookTargets",
+      "fields": [
+        {
+          "name": "targets",
+          "type": "[]WebhookTargetData",
           "omitEmpty": false
         }
       ]
@@ -1212,6 +1262,16 @@
       ]
     },
     {
+      "name": "UpdateProjectWebhookTargetsBody",
+      "fields": [
+        {
+          "name": "targetIds",
+          "type": "[]string",
+          "omitEmpty": false
+        }
+      ]
+    },
+    {
       "name": "UpdateRegistryBody",
       "fields": [
         {
@@ -1237,6 +1297,31 @@
         {
           "name": "clearPassword",
           "type": "bool",
+          "omitEmpty": true
+        }
+      ]
+    },
+    {
+      "name": "UpdateWebhookTargetBody",
+      "fields": [
+        {
+          "name": "name",
+          "type": "*string",
+          "omitEmpty": true
+        },
+        {
+          "name": "url",
+          "type": "*string",
+          "omitEmpty": true
+        },
+        {
+          "name": "secret",
+          "type": "*string",
+          "omitEmpty": true
+        },
+        {
+          "name": "enabled",
+          "type": "*bool",
           "omitEmpty": true
         }
       ]
@@ -1296,6 +1381,46 @@
         },
         {
           "name": "reason",
+          "type": "string",
+          "omitEmpty": false
+        }
+      ]
+    },
+    {
+      "name": "WebhookTargetData",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "url",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "hasSecret",
+          "type": "bool",
+          "omitEmpty": false
+        },
+        {
+          "name": "enabled",
+          "type": "bool",
+          "omitEmpty": false
+        },
+        {
+          "name": "created",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "updated",
           "type": "string",
           "omitEmpty": false
         }
@@ -1411,6 +1536,14 @@
     },
     {
       "type": "api",
+      "name": "CreateWebhookTarget",
+      "method": "POST",
+      "path": "/api/v1/webhook-targets",
+      "response": "GetWebhookTarget",
+      "body": "CreateWebhookTargetBody"
+    },
+    {
+      "type": "api",
       "name": "DeleteApiToken",
       "method": "DELETE",
       "path": "/api/v1/me/apitokens/:tokenId"
@@ -1426,6 +1559,12 @@
       "name": "DeleteRegistry",
       "method": "DELETE",
       "path": "/api/v1/registries/:registryId"
+    },
+    {
+      "type": "api",
+      "name": "DeleteWebhookTarget",
+      "method": "DELETE",
+      "path": "/api/v1/webhook-targets/:targetId"
     },
     {
       "type": "api",
@@ -1526,6 +1665,13 @@
     },
     {
       "type": "api",
+      "name": "GetProjectWebhookTargets",
+      "method": "GET",
+      "path": "/api/v1/projects/:projectId/webhook-targets",
+      "response": "GetProjectWebhookTargets"
+    },
+    {
+      "type": "api",
       "name": "GetProjects",
       "method": "GET",
       "path": "/api/v1/projects",
@@ -1565,6 +1711,20 @@
       "method": "GET",
       "path": "/api/v1/users/:userId",
       "response": "GetUser"
+    },
+    {
+      "type": "api",
+      "name": "GetWebhookTarget",
+      "method": "GET",
+      "path": "/api/v1/webhook-targets/:targetId",
+      "response": "GetWebhookTarget"
+    },
+    {
+      "type": "api",
+      "name": "GetWebhookTargets",
+      "method": "GET",
+      "path": "/api/v1/webhook-targets",
+      "response": "GetWebhookTargets"
     },
     {
       "type": "api",
@@ -1636,11 +1796,27 @@
     },
     {
       "type": "api",
+      "name": "UpdateProjectWebhookTargets",
+      "method": "PUT",
+      "path": "/api/v1/projects/:projectId/webhook-targets",
+      "response": "GetProjectWebhookTargets",
+      "body": "UpdateProjectWebhookTargetsBody"
+    },
+    {
+      "type": "api",
       "name": "UpdateRegistry",
       "method": "PATCH",
       "path": "/api/v1/registries/:registryId",
       "response": "GetRegistry",
       "body": "UpdateRegistryBody"
+    },
+    {
+      "type": "api",
+      "name": "UpdateWebhookTarget",
+      "method": "PATCH",
+      "path": "/api/v1/webhook-targets/:targetId",
+      "response": "GetWebhookTarget",
+      "body": "UpdateWebhookTargetBody"
     }
   ]
 }

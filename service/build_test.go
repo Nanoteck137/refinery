@@ -118,6 +118,7 @@ func TestBuildServiceRunBuildSuccess(t *testing.T) {
 		nil,
 		nil,
 		nil,
+		nil,
 	)
 
 	if err := svc.RunBuild(ctx, buildId); err != nil {
@@ -197,6 +198,7 @@ func TestBuildServiceRunBuildFailure(t *testing.T) {
 		nil,
 		nil,
 		nil,
+		nil,
 	)
 
 	if err := svc.RunBuild(ctx, buildId); err == nil {
@@ -263,6 +265,7 @@ func TestBuildServiceCreateBuildResolvesTag(t *testing.T) {
 		jobService,
 		nil,
 		filesystem,
+		nil,
 		nil,
 		nil,
 		nil,
