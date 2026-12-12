@@ -1177,6 +1177,31 @@
       ]
     },
     {
+      "name": "TestWebhookTarget",
+      "fields": [
+        {
+          "name": "ok",
+          "type": "bool",
+          "omitEmpty": false
+        },
+        {
+          "name": "statusCode",
+          "type": "int",
+          "omitEmpty": false
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "omitEmpty": false
+        },
+        {
+          "name": "matchedProjects",
+          "type": "[]string",
+          "omitEmpty": true
+        }
+      ]
+    },
+    {
       "name": "UpdateMeBody",
       "fields": [
         {
@@ -1778,6 +1803,13 @@
       "name": "StreamBuildLog",
       "method": "GET",
       "path": "/api/v1/builds/:buildId/log/stream"
+    },
+    {
+      "type": "api",
+      "name": "TestWebhookTarget",
+      "method": "POST",
+      "path": "/api/v1/webhook-targets/:targetId/test",
+      "response": "TestWebhookTarget"
     },
     {
       "type": "api",

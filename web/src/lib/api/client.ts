@@ -199,6 +199,10 @@ export class ApiClient extends BaseApiClient {
   
   
   
+  testWebhookTarget(targetId: string, options?: ExtraOptions) {
+    return this.request(`/api/v1/webhook-targets/${targetId}/test`, "POST", api.TestWebhookTarget, z.any().optional(), undefined, options)
+  }
+  
   updateMe(body: api.UpdateMeBody, options?: ExtraOptions) {
     return this.request("/api/v1/me", "PATCH", z.undefined().optional(), z.any().optional(), body, options)
   }
@@ -425,6 +429,10 @@ export class ClientUrls {
   
   streamBuildLog(buildId: string) {
     return createUrl(this.baseUrl, `/api/v1/builds/${buildId}/log/stream`)
+  }
+  
+  testWebhookTarget(targetId: string) {
+    return createUrl(this.baseUrl, `/api/v1/webhook-targets/${targetId}/test`)
   }
   
   updateMe() {

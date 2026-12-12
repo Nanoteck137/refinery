@@ -11,6 +11,7 @@ import (
 	"io"
 	"log/slog"
 	"net/http"
+	"strings"
 	"sync"
 	"time"
 
@@ -104,22 +105,112 @@ func (s *WebhookDeliveryService) NotifyBuildSuccess(
 	return errs
 }
 
-func (s *WebhookDeliveryService) send(
+type WebhookTestResult struct {
+	Ok              bool     `json:"ok"`
+	StatusCode      int      `json:"statusCode"`
+	Message         string   `json:"message"`
+	MatchedProjects []string `json:"matchedProjects,omitempty"`
+}
+
+const webhookTestImage = "refinery-connection-test:latest"
+
+func (s *WebhookDeliveryService) TestTarget(
 	ctx context.Context,
 	target database.WebhookTarget,
-	payload []byte,
-) error {
+) WebhookTestResult {
+	payload, err := json.Marshal(webhookImagePayload{Image: webhookTestImage})
+	if err != nil {
+		return WebhookTestResult{
+			Ok:      false,
+			Message: "Could not build test payload: " + err.Error(),
+		}
+	}
+
 	requestCtx, cancel := context.WithTimeout(ctx, webhookDeliveryTimeout)
 	defer cancel()
 
+	request, err := s.newSignedRequest(requestCtx, target, payload)
+	if err != nil {
+		return WebhookTestResult{
+			Ok:      false,
+			Message: "Could not build request: " + err.Error(),
+		}
+	}
+
+	response, err := s.client.Do(request)
+	if err != nil {
+		return WebhookTestResult{
+			Ok:      false,
+			Message: "Connection failed: " + err.Error(),
+		}
+	}
+	defer response.Body.Close()
+
+	body, _ := io.ReadAll(io.LimitReader(response.Body, 64<<10))
+
+	result := WebhookTestResult{
+		Ok:         response.StatusCode >= 200 && response.StatusCode < 300,
+		StatusCode: response.StatusCode,
+	}
+
+	if !result.Ok {
+		message := strings.TrimSpace(string(body))
+		if message == "" {
+			message = response.Status
+		}
+		result.Message = fmt.Sprintf("HTTP %d: %s", response.StatusCode, message)
+		return result
+	}
+
+	var drydockResponse struct {
+		Success bool `json:"success"`
+		Data    struct {
+			Matched []struct {
+				Project  string   `json:"project"`
+				Services []string `json:"services"`
+			} `json:"matched"`
+		} `json:"data"`
+	}
+
+	if err := json.Unmarshal(body, &drydockResponse); err == nil &&
+		drydockResponse.Success {
+		for _, match := range drydockResponse.Data.Matched {
+			result.MatchedProjects = append(
+				result.MatchedProjects,
+				match.Project,
+			)
+		}
+
+		if len(result.MatchedProjects) == 0 {
+			result.Message = "Connected — no projects matched the test image"
+		} else {
+			result.Message = fmt.Sprintf(
+				"Connected — matched %s",
+				strings.Join(result.MatchedProjects, ", "),
+			)
+		}
+
+		return result
+	}
+
+	result.Ok = false
+	result.Message = "Connected, but the response was not a Drydock webhook response"
+	return result
+}
+
+func (s *WebhookDeliveryService) newSignedRequest(
+	ctx context.Context,
+	target database.WebhookTarget,
+	payload []byte,
+) (*http.Request, error) {
 	request, err := http.NewRequestWithContext(
-		requestCtx,
+		ctx,
 		http.MethodPost,
 		target.Url,
 		bytes.NewReader(payload),
 	)
 	if err != nil {
-		return err
+		return nil, err
 	}
 
 	request.Header.Set("Content-Type", "application/json")
@@ -128,6 +219,22 @@ func (s *WebhookDeliveryService) send(
 		"X-Drydock-Signature",
 		signWebhookPayload(target.Secret, payload),
 	)
+
+	return request, nil
+}
+
+func (s *WebhookDeliveryService) send(
+	ctx context.Context,
+	target database.WebhookTarget,
+	payload []byte,
+) error {
+	requestCtx, cancel := context.WithTimeout(ctx, webhookDeliveryTimeout)
+	defer cancel()
+
+	request, err := s.newSignedRequest(requestCtx, target, payload)
+	if err != nil {
+		return err
+	}
 
 	response, err := s.client.Do(request)
 	if err != nil {

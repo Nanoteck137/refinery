@@ -9,6 +9,7 @@ import (
 	"io"
 	"net/http"
 	"net/http/httptest"
+	"strings"
 	"testing"
 )
 
@@ -191,4 +192,72 @@ func TestWebhookTargetDeleteInUse(t *testing.T) {
 		t.Fatalf("delete error = %v, want in use", err)
 	}
 
+}
+
+func TestWebhookDeliveryTestTarget(t *testing.T) {
+	logger := testLogger()
+	db := newTestDatabase(t)
+	targetService := NewWebhookTargetService(logger, db)
+	delivery := NewWebhookDeliveryService(logger, targetService)
+
+	server := httptest.NewServer(http.HandlerFunc(
+		func(w http.ResponseWriter, r *http.Request) {
+			w.Header().Set("Content-Type", "application/json")
+			_, _ = w.Write([]byte(
+				`{"success":true,"data":{"matched":[],"started":false}}`,
+			))
+		},
+	))
+	defer server.Close()
+
+	target, err := targetService.Create(context.Background(), CreateWebhookTargetParams{
+		Name:   "Drydock",
+		Url:    server.URL,
+		Secret: "secret",
+	})
+	if err != nil {
+		t.Fatalf("create target: %v", err)
+	}
+
+	result := delivery.TestTarget(context.Background(), target)
+	if !result.Ok {
+		t.Fatalf("test failed: %s", result.Message)
+	}
+	if result.StatusCode != http.StatusOK {
+		t.Fatalf("status = %d", result.StatusCode)
+	}
+	if !strings.Contains(result.Message, "no projects matched") {
+		t.Fatalf("message = %q", result.Message)
+	}
+}
+
+func TestWebhookDeliveryTestTargetFailure(t *testing.T) {
+	logger := testLogger()
+	db := newTestDatabase(t)
+	targetService := NewWebhookTargetService(logger, db)
+	delivery := NewWebhookDeliveryService(logger, targetService)
+
+	server := httptest.NewServer(http.HandlerFunc(
+		func(w http.ResponseWriter, r *http.Request) {
+			http.Error(w, "invalid signature", http.StatusUnauthorized)
+		},
+	))
+	defer server.Close()
+
+	target, err := targetService.Create(context.Background(), CreateWebhookTargetParams{
+		Name:   "Drydock",
+		Url:    server.URL,
+		Secret: "wrong-secret",
+	})
+	if err != nil {
+		t.Fatalf("create target: %v", err)
+	}
+
+	result := delivery.TestTarget(context.Background(), target)
+	if result.Ok {
+		t.Fatal("test should have failed")
+	}
+	if result.StatusCode != http.StatusUnauthorized {
+		t.Fatalf("status = %d", result.StatusCode)
+	}
 }

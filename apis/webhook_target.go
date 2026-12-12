@@ -83,6 +83,13 @@ type UpdateProjectWebhookTargetsBody struct {
 	TargetIds []string `json:"targetIds"`
 }
 
+type TestWebhookTarget struct {
+	Ok              bool     `json:"ok"`
+	StatusCode      int      `json:"statusCode"`
+	Message         string   `json:"message"`
+	MatchedProjects []string `json:"matchedProjects,omitempty"`
+}
+
 func handleWebhookTargetServiceErrors(err error) error {
 	switch {
 	case errors.Is(err, service.ErrWebhookTargetNotFound):
@@ -222,6 +229,41 @@ func InstallWebhookTargetHandlers(app *app.App, group pyrin.Group) {
 
 				return GetWebhookTarget{
 					Target: ConvertDBWebhookTarget(target),
+				}, nil
+			},
+		},
+
+		pyrin.ApiHandler{
+			Name:         "TestWebhookTarget",
+			Method:       http.MethodPost,
+			Path:         "/webhook-targets/:targetId/test",
+			ResponseType: TestWebhookTarget{},
+			HandlerFunc: func(c pyrin.Context) (any, error) {
+				_, err := User(app, c, RequireAdmin)
+				if err != nil {
+					return nil, err
+				}
+
+				target, err := app.WebhookTargetService().Get(
+					c.Request().Context(),
+					service.GetWebhookTargetParams{
+						TargetId: c.Param("targetId"),
+					},
+				)
+				if err != nil {
+					return nil, handleWebhookTargetServiceErrors(err)
+				}
+
+				result := app.WebhookDeliveryService().TestTarget(
+					c.Request().Context(),
+					target,
+				)
+
+				return TestWebhookTarget{
+					Ok:              result.Ok,
+					StatusCode:      result.StatusCode,
+					Message:         result.Message,
+					MatchedProjects: result.MatchedProjects,
 				}, nil
 			},
 		},

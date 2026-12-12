@@ -6,7 +6,7 @@
 	import WebhookTargetDialog from "$lib/components/WebhookTargetDialog.svelte";
 	import SectionHeader from "$lib/components/SectionHeader.svelte";
 	import Spacer from "$lib/components/Spacer.svelte";
-	import { Pencil, Plus, Trash2, Webhook } from "@lucide/svelte";
+	import { Pencil, Plus, Send, Trash2, Webhook } from "@lucide/svelte";
 	import { toast } from "svelte-sonner";
 
 	let { data } = $props();
@@ -15,6 +15,30 @@
 
 	let dialogOpen = $state(false);
 	let editing = $state<WebhookTargetData | null>(null);
+	let testingId = $state("");
+
+	async function testTarget(target: WebhookTargetData) {
+		testingId = target.id;
+
+		const res = await apiClient.testWebhookTarget(target.id);
+
+		testingId = "";
+
+		if (!res.success) {
+			return handleApiError(res.error);
+		}
+
+		if (!res.data.ok) {
+			toast.error("Webhook test failed", {
+				description: res.data.message,
+			});
+			return;
+		}
+
+		toast.success("Webhook connected", {
+			description: res.data.message,
+		});
+	}
 
 	function createTarget() {
 		editing = null;
@@ -97,6 +121,18 @@
 					</div>
 
 					<div class="flex shrink-0 items-center gap-1">
+						<Button
+							variant="ghost"
+							size="icon"
+							title="Test webhook"
+							disabled={testingId === target.id}
+							onclick={() => testTarget(target)}
+						>
+							<Send
+								size={16}
+								class={testingId === target.id ? "animate-pulse" : ""}
+							/>
+						</Button>
 						<Button
 							variant="ghost"
 							size="icon"

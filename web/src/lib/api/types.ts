@@ -679,6 +679,19 @@ export const NotificationReadResponse = z.object({
 });
 export type NotificationReadResponse = z.infer<typeof NotificationReadResponse>;
 
+// Name: TestWebhookTarget
+export const TestWebhookTarget = z.object({
+  // Name: TestWebhookTarget.ok
+  "ok": z.boolean(),
+  // Name: TestWebhookTarget.statusCode
+  "statusCode": z.number(),
+  // Name: TestWebhookTarget.message
+  "message": z.string(),
+  // Name: TestWebhookTarget.matchedProjects
+  "matchedProjects": z.array(z.string()).optional(),
+});
+export type TestWebhookTarget = z.infer<typeof TestWebhookTarget>;
+
 // Name: UpdateMeBody
 export const UpdateMeBody = z.object({
   // Name: UpdateMeBody.displayName
